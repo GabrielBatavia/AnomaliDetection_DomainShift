@@ -1,0 +1,78 @@
+{
+  "category": "sheet_metal",
+  "category_dir": "D:\\Datasets\\mvtec_ad2\\sheet_metal",
+  "status": "VALID",
+  "available_splits": [
+    "train",
+    "validation",
+    "test_public",
+    "test_private",
+    "test_private_mixed",
+    "ground_truth"
+  ],
+  "train_normal_count": 137,
+  "validation_normal_count": 19,
+  "test_public_total": 114,
+  "test_public_normal_count": 24,
+  "test_public_defect_count": 90,
+  "defect_types": [
+    "bad"
+  ],
+  "leakage_audit": {
+    "name_leak_train_val": [],
+    "name_leak_train_test": [],
+    "name_leak_val_test": [],
+    "has_leakage": false
+  },
+  "count_audit": {
+    "matches_official_counts": true,
+    "expected": {
+      "train_normal": 137,
+      "validation_normal": 19,
+      "test_public_normal": 24,
+      "test_public_defect": 90,
+      "test_public_total": 114
+    },
+    "actual": {
+      "train_normal": 137,
+      "validation_normal": 19,
+      "test_public_normal": 24,
+      "test_public_defect": 90,
+      "test_public_total": 114
+    }
+  },
+  "representative_sample": {
+    "train_sample": {
+      "image_id": "000_regular",
+      "file_path": "D:\\Datasets\\mvtec_ad2\\sheet_metal\\train\\good\\000_regular.png",
+      "width": 4224,
+      "height": 1056,
+      "mode": "L",
+      "channels": 1,
+      "label": 0,
+      "anomaly_type": "normal"
+    },
+    "val_sample": {
+      "image_id": "000_regular",
+      "file_path": "D:\\Datasets\\mvtec_ad2\\sheet_metal\\validation\\good\\000_regular.png",
+      "width": 4224,
+      "height": 1056,
+      "mode": "L",
+      "channels": 1,
+      "label": 0,
+      "anomaly_type": "normal"
+    },
+    "test_defect_sample": {
+      "image_id": "bad_000_overexposed",
+      "file_path": "D:\\Datasets\\mvtec_ad2\\sheet_metal\\test_public\\bad\\000_overexposed.png",
+      "width": 4224,
+      "height": 1056,
+      "mode": "L",
+      "channels": 1,
+      "label": 1,
+      "anomaly_type": "bad",
+      "mask_path": "D:\\Datasets\\mvtec_ad2\\sheet_metal\\test_public\\ground_truth\\bad\\000_overexposed_mask.png",
+      "mask_aligned": true
+    }
+  }
+}

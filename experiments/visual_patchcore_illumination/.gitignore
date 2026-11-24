@@ -1,0 +1,11 @@
+# Local experiment ignores
+outputs/
+*.pt
+*.pth
+*.npy
+*.npz
+*.png
+*.jpg
+__pycache__/
+*.py[cod]
+.pytest_cache/

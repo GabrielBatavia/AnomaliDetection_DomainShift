@@ -1,0 +1,37 @@
+# Configuration for PatchCore Illumination Robustness Pilot (MVTec AD 2)
+dataset:
+  name: "mvtec_ad2"
+  root_path: "d:/Datasets/mvtec_ad2"
+  category: "sheet_metal"
+  fallback_category: "fabric"
+  image_size: [256, 256]
+  batch_size: 16
+  num_workers: 2
+
+model:
+  name: "patchcore"
+  backbone: "wide_resnet50_2"
+  layers:
+    - "layer2"
+    - "layer3"
+  coreset_sampling_ratio: 0.1
+  max_memory_bank_capacity: 5000
+  dimension_reduction: 128
+  neighborhood_scoring_b: 9
+
+calibration:
+  threshold_percentile: 95.0
+  threshold_rule: "percentile_95"
+
+experiment:
+  seed: 0
+  conditions:
+    - "original"
+    - "dark_075"
+    - "bright_125"
+    - "spatial_gradient"
+  variants:
+    - "patchcore_original"
+    - "patchcore_global"
+    - "patchcore_spatial"
+  output_dir: "outputs"
