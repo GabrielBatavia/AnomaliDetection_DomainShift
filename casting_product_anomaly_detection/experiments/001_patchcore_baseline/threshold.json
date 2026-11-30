@@ -1,0 +1,10 @@
+{
+  "calibration_policy": "95th_percentile_normal_validation",
+  "threshold_value": 2.36771,
+  "validation_samples_count": 80,
+  "validation_score_min": 2.12196,
+  "validation_score_mean": 2.26282,
+  "validation_score_median": 2.26216,
+  "validation_score_max": 2.56269,
+  "validation_score_std": 0.06889
+}

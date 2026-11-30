@@ -1,0 +1,19 @@
+{
+  "auroc": 0.99734,
+  "average_precision": 0.9997,
+  "calibrated_threshold": 2.36771,
+  "accuracy": 0.98161,
+  "balanced_accuracy": 0.93998,
+  "precision": 0.98726,
+  "recall_sensitivity": 0.99232,
+  "specificity": 0.88764,
+  "f1_score": 0.98978,
+  "false_positive_rate": 0.11236,
+  "false_negative_rate": 0.00768,
+  "confusion_matrix": {
+    "true_negatives": 79,
+    "false_positives": 10,
+    "false_negatives": 6,
+    "true_positives": 775
+  }
+}
