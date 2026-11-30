@@ -126,3 +126,13 @@ Thumbs.db
 Desktop.ini
 ehthumbs.db
 $RECYCLE.BIN/
+
+# ------------------------------------------------------------------------------
+# 7. Exemptions for casting_product_anomaly_detection
+# ------------------------------------------------------------------------------
+!casting_product_anomaly_detection/data/
+casting_product_anomaly_detection/data/*
+!casting_product_anomaly_detection/data/manifests/
+!casting_product_anomaly_detection/data/splits/
+!casting_product_anomaly_detection/outputs/
+

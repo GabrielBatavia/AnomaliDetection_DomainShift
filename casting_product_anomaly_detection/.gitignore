@@ -1,0 +1,24 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# PyTorch Checkpoints & Cache
+*.pt
+*.pth
+.cache/
+
+# Raw and Archive Datasets (Keep manifests and splits, exclude raw binaries)
+data/archives/*.zip
+data/archives/*.archive
+data/raw/casting_512x512/
+data/raw/casting_data/
+
+# IDE & OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
