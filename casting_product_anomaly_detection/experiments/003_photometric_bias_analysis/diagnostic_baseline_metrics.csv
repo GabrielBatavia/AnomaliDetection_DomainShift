@@ -1,0 +1,6 @@
+model,auroc,average_precision,threshold_val_p95,fpr,fnr,balanced_accuracy,tn,fp,fn,tp,notes
+Diagnostic_A_DarkerImage_Exploratory,0.81925,0.97318,-130.75892,0.01124,0.86684,0.56096,88,1,677,104,Exploratory directional score (-mean_intensity); direction chosen after observing darker defective mean
+Diagnostic_B_NormalRef_Brightness_Z,0.74887,0.95822,2.0988,0.02247,0.87452,0.5515,87,2,683,98,Two-sided z-deviation from 350 normal train brightness; threshold = val P95
+Diagnostic_C_NormalRef_Contrast_Z,0.72533,0.95656,1.90487,0.13483,0.6927,0.58623,77,12,541,240,Two-sided z-deviation from 350 normal train contrast; threshold = val P95
+Diagnostic_D_Combined_Mahalanobis,0.77788,0.96567,2.4758,0.05618,0.71447,0.61468,84,5,558,223,"Regularized Mahalanobis distance on [brightness, contrast] fitted on 350 normal train; threshold = val P95"
+PatchCore_EXP001_Baseline,0.99734,0.9997,2.36771,0.11236,0.00768,0.93998,79,10,6,775,Verified EXP001 simplified PatchCore baseline

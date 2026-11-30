@@ -1,0 +1,13 @@
+experiment_id: EXP002_PHOTOMETRIC_BIAS_INVESTIGATION
+dataset_collection: casting_512x512
+grayscale_conversion: PIL Image.convert('L') on verified identical 3-channel RGB JPEGs
+  (range [0, 255])
+foreground_threshold_train_normal_otsu_median: 116.0
+dark_pixel_cutoffs:
+- 30
+- 50
+bright_pixel_cutoffs:
+- 200
+- 225
+bootstrap_resamples: 2000
+random_seed: 42
