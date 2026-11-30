@@ -1,0 +1,23 @@
+{
+  "total_pairs_screened": 844350,
+  "total_phash_candidates_le_4": 772,
+  "cross_split_candidates": 310,
+  "train_to_test_candidates": 148,
+  "cross_label_candidates": 50,
+  "classification_counts_all": {
+    "Similar geometry but apparently distinct component": 519,
+    "Ambiguous": 140,
+    "Strong candidate for repeated capture of the same component": 63,
+    "Cross-label contradiction requiring review": 50
+  },
+  "classification_counts_train_to_test": {
+    "Similar geometry but apparently distinct component": 73,
+    "Cross-label contradiction requiring review": 34,
+    "Ambiguous": 26,
+    "Strong candidate for repeated capture of the same component": 15
+  },
+  "max_ssim_unaligned": 0.9405,
+  "max_best_rot_ssim": 0.9405,
+  "min_pixel_mae_256": 2.483,
+  "max_backbone_cosine_sim": 0.9982
+}

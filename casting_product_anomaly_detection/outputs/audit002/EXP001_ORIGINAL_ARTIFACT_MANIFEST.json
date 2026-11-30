@@ -1,0 +1,135 @@
+{
+  "audit_id": "AUDIT002",
+  "created_utc": "2026-11-30T14:32:11.019611+00:00",
+  "project_root": "F:\\SkripsiIndo\\casting_product_anomaly_detection",
+  "parent_git_commit": "0f520cfdec1c3d10b0b56162bf8a5ba46394a624",
+  "note": "Immutable reference manifest for EXP001 before any AUDIT002, EXP002, or EXP003 activities.",
+  "artifacts": {
+    "data/splits/train.csv": {
+      "exists": true,
+      "size_bytes": 111749,
+      "mtime_utc": "2026-11-30T13:58:04.892344+00:00",
+      "sha256": "cbd6cad2d52f8961b3d720bf959370e0b07f63c22df8f0bb374672d13282b99a"
+    },
+    "data/splits/validation.csv": {
+      "exists": true,
+      "size_bytes": 26058,
+      "mtime_utc": "2026-11-30T13:58:04.895864+00:00",
+      "sha256": "8ede6c3a02c94edb4fc5261273cc527f622cf5f3655c4ab05625bb14e903a12b"
+    },
+    "data/splits/test.csv": {
+      "exists": true,
+      "size_bytes": 283524,
+      "mtime_utc": "2026-11-30T13:58:04.908415+00:00",
+      "sha256": "a6b44e752bbf9187f68705c8649e274a3836bf2f167165fa573ddde99ec11b2f"
+    },
+    "data/splits/split_config.json": {
+      "exists": true,
+      "size_bytes": 285,
+      "mtime_utc": "2026-11-30T13:58:04.918601+00:00",
+      "sha256": "55a33dac4a417f94de34d872a1ca3b2bd6d60d71c7df5e1447d53448478eadc9"
+    },
+    "data/splits/split_verification.json": {
+      "exists": true,
+      "size_bytes": 705,
+      "mtime_utc": "2026-11-30T13:58:04.922611+00:00",
+      "sha256": "5c18346c663f098015509237e54b9e1b1e8aeefeb3563becac3fd8bb6ebf7831"
+    },
+    "data/manifests/dataset_manifest.csv": {
+      "exists": true,
+      "size_bytes": 3226545,
+      "mtime_utc": "2026-11-30T13:56:50.042163+00:00",
+      "sha256": "af185113953fb8be079bcbd88f7ddd4ba78e3fa2c29472da7e2f76a71cf5c525"
+    },
+    "data/manifests/download_manifest.json": {
+      "exists": true,
+      "size_bytes": 1173,
+      "mtime_utc": "2026-11-30T13:55:55.191240+00:00",
+      "sha256": "c816731ba271ba36203fa71128de5e559e9cc0019ff191642c8b5d7cb27541e1"
+    },
+    "src/models/patchcore.py": {
+      "exists": true,
+      "size_bytes": 11638,
+      "mtime_utc": "2026-11-30T14:01:19.756088+00:00",
+      "sha256": "ec77a7be4fa5a1a17f1eec391e2e3d24a825374e680c0ec9d42a352d27ccbde2"
+    },
+    "src/dataset/dataset.py": {
+      "exists": true,
+      "size_bytes": 1899,
+      "mtime_utc": "2026-11-30T13:58:38.924482+00:00",
+      "sha256": "28cb0eec3c78644d390273e3070652120c5caeab88e1ddc3e64f3bafa1752c44"
+    },
+    "src/evaluation/metrics.py": {
+      "exists": true,
+      "size_bytes": 2877,
+      "mtime_utc": "2026-11-30T13:59:17.015106+00:00",
+      "sha256": "11fe7a3d79781681223b37e198df81d9f7f130d0a47f8f1e7be6390561d402fd"
+    },
+    "scripts/run_baseline_experiment.py": {
+      "exists": true,
+      "size_bytes": 20976,
+      "mtime_utc": "2026-11-30T14:04:07.834802+00:00",
+      "sha256": "4a4d625da1cf8c9d27cb5f1e3529c9746dcec8464464b240790de321acba9751"
+    },
+    "scripts/verify_download.py": {
+      "exists": true,
+      "size_bytes": 5307,
+      "mtime_utc": "2026-11-30T13:48:45.462585+00:00",
+      "sha256": "791f2396fbc141e30c309b66b8f10d74948a4c1c57f243a1b3704dcb1764854c"
+    },
+    "scripts/audit_dataset.py": {
+      "exists": true,
+      "size_bytes": 12538,
+      "mtime_utc": "2026-11-30T13:51:14.508265+00:00",
+      "sha256": "da80052004bd16c305c6cfaa874e7d5d0adccc8ad7b5c50d9de58389514f1b51"
+    },
+    "scripts/create_splits.py": {
+      "exists": true,
+      "size_bytes": 6489,
+      "mtime_utc": "2026-11-30T13:53:01.369202+00:00",
+      "sha256": "6ba02807f84676b0740d0a9e03eb289da0b4a0a1490ef0d07985d9485b537d33"
+    },
+    "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt": {
+      "exists": true,
+      "size_bytes": 30721476,
+      "mtime_utc": "2026-11-30T14:03:02.744207+00:00",
+      "sha256": "78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c"
+    },
+    "experiments/001_patchcore_baseline/config.yaml": {
+      "exists": true,
+      "size_bytes": 768,
+      "mtime_utc": "2026-11-30T14:04:25.978842+00:00",
+      "sha256": "0ec2ae0a9dac506656df4c164816267420fa6305f0a28452c12abf648cf4b2e8"
+    },
+    "experiments/001_patchcore_baseline/validation_scores.csv": {
+      "exists": true,
+      "size_bytes": 6605,
+      "mtime_utc": "2026-11-30T14:04:29.919383+00:00",
+      "sha256": "e1acfca12a540fc3da3aa6ee7efca15ba88b6ce3ea850e0e3e46cdeaa4133763"
+    },
+    "experiments/001_patchcore_baseline/predictions.csv": {
+      "exists": true,
+      "size_bytes": 152884,
+      "mtime_utc": "2026-11-30T14:04:52.811179+00:00",
+      "sha256": "0647c7a1565be2c35b6e5141eed9a8b569dbb463ecce64a5e18e161c87598718"
+    },
+    "experiments/001_patchcore_baseline/metrics.json": {
+      "exists": true,
+      "size_bytes": 469,
+      "mtime_utc": "2026-11-30T14:04:52.845244+00:00",
+      "sha256": "d843b5c28f659e31a2806c0729366c5ebe02491bed5665d96f7fbd511e3e4d0b"
+    },
+    "experiments/001_patchcore_baseline/threshold.json": {
+      "exists": true,
+      "size_bytes": 315,
+      "mtime_utc": "2026-11-30T14:04:29.924264+00:00",
+      "sha256": "46d6803e0c1bf179ae4ba9e4fbb0077c134f2a2303c34a49d8699638c71b3c73"
+    },
+    "experiments/001_patchcore_baseline/environment.json": {
+      "exists": true,
+      "size_bytes": 302,
+      "mtime_utc": "2026-11-30T14:04:26.032707+00:00",
+      "sha256": "e4f9e1366abc49416c8cfcf2a3cfd7b490cd808e0ae3d0492e2187238dc844aa"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sample_count": 870,
+  "normal_count": 89,
+  "defective_count": 781,
+  "prediction_rule_verification": {
+    "matches_ge_tau": true,
+    "matches_gt_tau": true,
+    "samples_exactly_equal_to_tau": 0,
+    "all_threshold_col_equal_tau_saved": true
+  },
+  "auroc": 0.997338474154426,
+  "average_precision": 0.9997011341843277,
+  "accuracy": 0.9816091954022989,
+  "balanced_accuracy": 0.9399789955257593,
+  "precision": 0.9872611464968153,
+  "recall_sensitivity": 0.9923175416133163,
+  "specificity": 0.8876404494382022,
+  "f1_score": 0.9897828863346104,
+  "false_positive_rate": 0.11235955056179775,
+  "false_negative_rate": 0.0076824583866837385,
+  "confusion_matrix": {
+    "true_negatives": 79,
+    "false_positives": 10,
+    "false_negatives": 6,
+    "true_positives": 775
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "scale_derivation": "Frozen strictly from 80 normal validation smoothed maps BEFORE test evaluation",
+  "validation_smoothed_map_stats": {
+    "min": 0.6409706473350525,
+    "p01": 1.165164589881897,
+    "median": 1.7126142978668213,
+    "p95": 1.9614545106887817,
+    "p99": 2.0425972938537598,
+    "max": 2.34918475151062
+  },
+  "validation_raw_patch_stats": {
+    "min": 0.32441869378089905,
+    "median": 1.7435619831085205,
+    "p99": 2.153069019317627,
+    "max": 2.5626935958862305
+  },
+  "frozen_vmin": 1.17,
+  "frozen_vmax": 3.79,
+  "vmax_rule": "round(1.6 * tau_validation_95th, 2)",
+  "tau_validation_95th": 2.3677060484886168,
+  "colormap": "jet"
+}

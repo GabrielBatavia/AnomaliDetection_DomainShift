@@ -1,0 +1,15 @@
+metric,saved_exp001,recomputed_unrounded,recomputed_rounded_5dp,abs_diff_vs_saved,exact_match_5dp
+auroc,0.99734,0.99733847,0.99734,1.53e-06,True
+average_precision,0.9997,0.99970113,0.9997,1.13e-06,True
+accuracy,0.98161,0.9816092,0.98161,8e-07,True
+balanced_accuracy,0.93998,0.939979,0.93998,1e-06,True
+precision,0.98726,0.98726115,0.98726,1.15e-06,True
+recall_sensitivity,0.99232,0.99231754,0.99232,2.46e-06,True
+specificity,0.88764,0.88764045,0.88764,4.5e-07,True
+f1_score,0.98978,0.98978289,0.98978,2.89e-06,True
+false_positive_rate,0.11236,0.11235955,0.11236,4.5e-07,True
+false_negative_rate,0.00768,0.00768246,0.00768,2.46e-06,True
+cm_true_negatives,79.0,79.0,79.0,0.0,True
+cm_false_positives,10.0,10.0,10.0,0.0,True
+cm_false_negatives,6.0,6.0,6.0,0.0,True
+cm_true_positives,775.0,775.0,775.0,0.0,True

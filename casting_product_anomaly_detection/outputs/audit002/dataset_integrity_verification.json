@@ -1,0 +1,41 @@
+{
+  "total_images_verified": 1300,
+  "ok_front_count": 519,
+  "def_front_count": 781,
+  "unique_dimensions": [
+    [
+      512,
+      512
+    ]
+  ],
+  "unique_modes": [
+    "RGB"
+  ],
+  "unique_formats": [
+    "JPEG"
+  ],
+  "three_channel_identical_grayscale_count": 1300,
+  "three_channel_nonidentical_count": 0,
+  "max_interchannel_pixel_diff_across_dataset": 0,
+  "exact_file_sha256_duplicates": 0,
+  "exact_pixel_sha256_duplicates": 0,
+  "splits_verification": {
+    "train_count": 350,
+    "train_normal_only": true,
+    "val_count": 80,
+    "val_normal_only": true,
+    "test_count": 870,
+    "test_normal_count": 89,
+    "test_defective_count": 781,
+    "all_splits_union_equals_1300_raw": true,
+    "zero_overlap_train_val": true,
+    "zero_overlap_train_test": true,
+    "zero_overlap_val_test": true,
+    "contains_augmented_casting_data": false
+  },
+  "archive_provenance_finding": {
+    "local_archive_path": "data/archives/casting_product_dataset_v2.zip",
+    "provenance": "LOCALLY_RECONSTRUCTED_ARCHIVE_FROM_KAGGLEHUB_EXTRACTION",
+    "note": "kagglehub downloads 2.archive, extracts to versions/2/, and deletes 2.archive automatically. verify_download.py generated casting_product_dataset_v2.zip locally from extracted files; thus its SHA-256 reflects the local archival zip, not Kaggle's original download zip."
+  }
+}

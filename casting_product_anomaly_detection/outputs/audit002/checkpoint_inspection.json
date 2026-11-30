@@ -1,0 +1,48 @@
+{
+  "checkpoint_path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\001_patchcore_baseline\\checkpoints\\patchcore_model.pt",
+  "file_size_bytes": 30721476,
+  "keys_present": [
+    "backbone_name",
+    "layers",
+    "input_size",
+    "coreset_ratio",
+    "random_seed",
+    "feature_dim",
+    "patch_spatial_shape",
+    "memory_bank"
+  ],
+  "metadata_values": {
+    "backbone_name": "wide_resnet50_2",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "input_size": 256,
+    "coreset_ratio": 0.1,
+    "random_seed": 42,
+    "feature_dim": 1536,
+    "patch_spatial_shape": [
+      32,
+      32
+    ]
+  },
+  "memory_bank_shape": [
+    5000,
+    1536
+  ],
+  "memory_bank_dtype": "torch.float32",
+  "memory_bank_min": 0.0,
+  "memory_bank_max": 1.540024995803833,
+  "memory_bank_mean": 0.06660880148410797,
+  "provenance_gaps": [
+    "Missing training_split_sha256",
+    "Missing dataset_manifest_sha256",
+    "Missing source_code_git_hash",
+    "Missing config_sha256",
+    "Missing preprocessing_config",
+    "Missing dependency_versions",
+    "Missing creation_timestamp",
+    "Missing dimension_reduction parameter",
+    "Missing target_capacity parameter"
+  ]
+}

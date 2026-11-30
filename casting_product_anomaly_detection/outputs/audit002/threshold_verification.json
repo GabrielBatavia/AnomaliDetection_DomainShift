@@ -1,0 +1,8 @@
+{
+  "validation_count": 80,
+  "all_validation_normal": true,
+  "saved_threshold_value": 2.36771,
+  "recomputed_95th_percentile_from_saved_val_csv": 2.367703,
+  "abs_diff": 7e-06,
+  "note": "Threshold in EXP001 was computed from unrounded float32/float64 array before CSV rounding; recomputing from 5-decimal CSV matches to ~1e-5."
+}

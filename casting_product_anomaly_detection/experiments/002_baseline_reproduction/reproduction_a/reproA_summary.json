@@ -1,0 +1,30 @@
+{
+  "reproduction_type": "Checkpoint Inference Verification (EXP001 checkpoint)",
+  "val_max_abs_diff_vs_5dp_csv": 4.966964721742073e-06,
+  "val_mean_abs_diff_vs_5dp_csv": 2.438124656672924e-06,
+  "test_max_abs_diff_vs_5dp_csv": 4.996643066412787e-06,
+  "test_mean_abs_diff_vs_5dp_csv": 2.474425217204051e-06,
+  "exp001_threshold": 2.36771,
+  "reproA_threshold": 2.367706,
+  "threshold_abs_diff": 3.95e-06,
+  "prediction_flips_vs_exp001": 0,
+  "metrics": {
+    "auroc": 0.99734,
+    "average_precision": 0.9997,
+    "calibrated_threshold": 2.36771,
+    "accuracy": 0.98161,
+    "balanced_accuracy": 0.93998,
+    "precision": 0.98726,
+    "recall_sensitivity": 0.99232,
+    "specificity": 0.88764,
+    "f1_score": 0.98978,
+    "false_positive_rate": 0.11236,
+    "false_negative_rate": 0.00768,
+    "confusion_matrix": {
+      "true_negatives": 79,
+      "false_positives": 10,
+      "false_negatives": 6,
+      "true_positives": 775
+    }
+  }
+}

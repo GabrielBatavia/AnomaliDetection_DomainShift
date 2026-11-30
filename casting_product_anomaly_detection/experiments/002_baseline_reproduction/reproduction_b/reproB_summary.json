@@ -1,0 +1,40 @@
+{
+  "reproduction_type": "Fresh Memory Bank Construction from 350 Normal Train Images",
+  "fit_duration_sec": 33.05,
+  "provenance_verification_on_reload": {
+    "verified": true,
+    "checks": {
+      "train_split_match": true,
+      "config_hash_match": true,
+      "backbone_match": true,
+      "input_resolution_match": true,
+      "feature_layers_match": true
+    },
+    "memory_bank_sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31"
+  },
+  "memory_bank_exact_bitwise_match_with_exp001": true,
+  "memory_bank_max_abs_diff_vs_exp001": 0.0,
+  "threshold_reproB": 2.367706,
+  "test_score_max_abs_diff_vs_exp001": 4.996643066412787e-06,
+  "test_score_mean_abs_diff_vs_exp001": 2.474425217204051e-06,
+  "prediction_flips_vs_exp001": 0,
+  "metrics": {
+    "auroc": 0.99734,
+    "average_precision": 0.9997,
+    "calibrated_threshold": 2.36771,
+    "accuracy": 0.98161,
+    "balanced_accuracy": 0.93998,
+    "precision": 0.98726,
+    "recall_sensitivity": 0.99232,
+    "specificity": 0.88764,
+    "f1_score": 0.98978,
+    "false_positive_rate": 0.11236,
+    "false_negative_rate": 0.00768,
+    "confusion_matrix": {
+      "true_negatives": 79,
+      "false_positives": 10,
+      "false_negatives": 6,
+      "true_positives": 775
+    }
+  }
+}
