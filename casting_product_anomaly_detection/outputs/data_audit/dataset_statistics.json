@@ -1,0 +1,46 @@
+{
+  "total_images_inspected": 8648,
+  "collections": {
+    "casting_512x512": {
+      "total": 1300,
+      "ok_front": 519,
+      "def_front": 781,
+      "resolutions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "channels": [
+        3
+      ],
+      "formats": [
+        "JPEG"
+      ],
+      "exact_duplicates_internal": 0,
+      "near_duplicate_pairs_dist_le_4": 772,
+      "all_valid": true
+    },
+    "casting_data": {
+      "total": 7348,
+      "train_ok": 2875,
+      "train_def": 3758,
+      "test_ok": 262,
+      "test_def": 453,
+      "resolutions": [
+        [
+          300,
+          300
+        ]
+      ],
+      "channels": [
+        3
+      ],
+      "formats": [
+        "JPEG"
+      ]
+    }
+  },
+  "exact_duplicate_groups_total": 64,
+  "cross_label_duplicates_total": 0
+}

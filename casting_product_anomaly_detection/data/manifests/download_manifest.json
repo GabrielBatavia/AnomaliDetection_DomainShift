@@ -1,0 +1,30 @@
+{
+  "dataset_name": "Casting Product Image Data for Quality Inspection",
+  "dataset_handle": "ravirajsinh45/real-life-industrial-dataset-of-casting-product",
+  "kaggle_url": "https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product/data",
+  "download_date_utc": "2026-11-30T13:55:21.327198+00:00",
+  "version": 2,
+  "archive_filename": "casting_product_dataset_v2.zip",
+  "archive_path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\data\\archives\\casting_product_dataset_v2.zip",
+  "archive_size_bytes": 104618478,
+  "archive_sha256": "46c89ab0ce21191a8996de86e1ec64b9ea1a13b4a6ebc25e479020eef010a217",
+  "extracted_path": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\data\\raw",
+  "extracted_size_bytes": 104708903,
+  "collection_counts": {
+    "casting_512x512": {
+      "ok_front": 519,
+      "def_front": 781,
+      "total": 1300
+    },
+    "casting_data": {
+      "train_ok": 2875,
+      "train_def": 3758,
+      "train_total": 6633,
+      "test_ok": 262,
+      "test_def": 453,
+      "test_total": 715,
+      "total": 7348
+    }
+  },
+  "verification_status": "VERIFIED_EXACT_MATCH"
+}

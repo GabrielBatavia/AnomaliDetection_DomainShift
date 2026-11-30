@@ -1,0 +1,31 @@
+{
+  "status": "PASSED",
+  "split_summary": {
+    "train": {
+      "normal": 350,
+      "defective": 0,
+      "total": 350
+    },
+    "validation": {
+      "normal": 80,
+      "defective": 0,
+      "total": 80
+    },
+    "test": {
+      "normal": 89,
+      "defective": 781,
+      "total": 870
+    },
+    "total_samples": 1300
+  },
+  "leakage_checks": {
+    "zero_train_val_overlap": true,
+    "zero_train_test_overlap": true,
+    "zero_val_test_overlap": true,
+    "train_is_strictly_normal_only": true,
+    "val_is_strictly_normal_only": true,
+    "test_contains_both_classes": true,
+    "duplicate_group_cross_split_leakage": false,
+    "leaking_duplicate_groups": []
+  }
+}

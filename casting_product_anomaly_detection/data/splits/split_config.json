@@ -1,0 +1,11 @@
+{
+  "random_seed": 42,
+  "dataset_collection": "casting_512x512",
+  "target_train_normal": 350,
+  "target_val_normal": 80,
+  "target_test_normal": 89,
+  "target_test_defective": 781,
+  "train_contains_defective": false,
+  "val_contains_defective": false,
+  "shuffled": true
+}
