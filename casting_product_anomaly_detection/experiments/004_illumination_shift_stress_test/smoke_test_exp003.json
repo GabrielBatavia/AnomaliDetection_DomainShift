@@ -1,0 +1,83 @@
+{
+  "status": "PASSED",
+  "num_val_samples": 10,
+  "identity_max_diff_pil_vs_exp001": 0.0001162997436523483,
+  "identity_max_diff_float32_vs_exp001": 0.027389616241455084,
+  "direction_assertions": {
+    "brightness_0.60_darker_and_1.40_brighter": true,
+    "gamma_0.70_brighter_and_1.40_darker": true,
+    "contrast_0.70_lower_sd_and_1.30_higher_sd": true
+  },
+  "condition_preview": [
+    {
+      "family": "reference",
+      "param": 1.0,
+      "mean_intensity_01": 0.5672,
+      "mean_std_01": 0.245,
+      "mean_clipped_low": 0.0,
+      "mean_clipped_high": 0.0,
+      "mean_patchcore_score": 2.2588,
+      "pct_above_tau": 0.1
+    },
+    {
+      "family": "brightness",
+      "param": 0.6,
+      "mean_intensity_01": 0.3403,
+      "mean_std_01": 0.147,
+      "mean_clipped_low": 0.0,
+      "mean_clipped_high": 0.0,
+      "mean_patchcore_score": 2.3791,
+      "pct_above_tau": 0.6
+    },
+    {
+      "family": "brightness",
+      "param": 1.4,
+      "mean_intensity_01": 0.7448,
+      "mean_std_01": 0.2947,
+      "mean_clipped_low": 0.0,
+      "mean_clipped_high": 0.35792,
+      "mean_patchcore_score": 3.6786,
+      "pct_above_tau": 1.0
+    },
+    {
+      "family": "gamma",
+      "param": 0.7,
+      "mean_intensity_01": 0.6541,
+      "mean_std_01": 0.2241,
+      "mean_clipped_low": 0.0,
+      "mean_clipped_high": 0.0,
+      "mean_patchcore_score": 2.2616,
+      "pct_above_tau": 0.1
+    },
+    {
+      "family": "gamma",
+      "param": 1.4,
+      "mean_intensity_01": 0.479,
+      "mean_std_01": 0.2525,
+      "mean_clipped_low": 0.0,
+      "mean_clipped_high": 0.0,
+      "mean_patchcore_score": 2.309,
+      "pct_above_tau": 0.2
+    },
+    {
+      "family": "contrast",
+      "param": 0.7,
+      "mean_intensity_01": 0.5672,
+      "mean_std_01": 0.1715,
+      "mean_clipped_low": 0.0,
+      "mean_clipped_high": 0.0,
+      "mean_patchcore_score": 2.2843,
+      "pct_above_tau": 0.1
+    },
+    {
+      "family": "contrast",
+      "param": 1.3,
+      "mean_intensity_01": 0.5725,
+      "mean_std_01": 0.3066,
+      "mean_clipped_low": 0.10666,
+      "mean_clipped_high": 0.01463,
+      "mean_patchcore_score": 2.7791,
+      "pct_above_tau": 1.0
+    }
+  ]
+}

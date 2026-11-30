@@ -1,0 +1,11 @@
+{
+  "selected_checkpoint": "F:\\SkripsiIndo\\casting_product_anomaly_detection\\experiments\\001_patchcore_baseline\\checkpoints\\patchcore_model.pt",
+  "checkpoint_sha256": "78bd69899967330ea24dce9366a858022adeb7439f51430cf1a0499a3f7f9a8c",
+  "selection_rationale": "Verified EXP001 checkpoint independently confirmed via AUDIT002 Reproduction A (0 flips) and Reproduction B (bitwise identical memory bank, max diff 0.0).",
+  "memory_bank_sha256_verified": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+  "frozen_threshold_tau": 2.3677060484886168,
+  "frozen_heatmap_vmin": 1.17,
+  "frozen_heatmap_vmax": 3.79,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

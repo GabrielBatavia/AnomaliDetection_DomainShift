@@ -1,0 +1,46 @@
+{
+  "experiment_id": "EXP003_CONTROLLED_ILLUMINATION_SHIFT_STRESS_TEST",
+  "timestamp_utc": "2026-11-30T14:43:31.426518+00:00",
+  "test_set_status": "Previously inspected historical EXP001 test set (n=870: 89 normal, 781 defective)",
+  "frozen_threshold": 2.3677060484886168,
+  "frozen_heatmap_scale": [
+    1.17,
+    3.79
+  ],
+  "families": {
+    "brightness": {
+      "formula": "clip(alpha * I, 0, 1)",
+      "factors": [
+        0.6,
+        0.75,
+        0.9,
+        1.0,
+        1.1,
+        1.25,
+        1.4
+      ]
+    },
+    "gamma": {
+      "formula": "I ** gamma (gamma<1 brightens, gamma>1 darkens)",
+      "factors": [
+        0.7,
+        0.85,
+        1.0,
+        1.15,
+        1.4
+      ]
+    },
+    "contrast": {
+      "formula": "clip(mu + beta * (I - mu), 0, 1)",
+      "factors": [
+        0.7,
+        0.85,
+        1.0,
+        1.15,
+        1.3
+      ]
+    }
+  },
+  "bootstrap_resamples": 2000,
+  "random_seed": 42
+}
