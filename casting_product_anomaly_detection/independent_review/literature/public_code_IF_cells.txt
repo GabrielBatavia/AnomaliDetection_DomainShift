@@ -1,0 +1,168 @@
+# Casting Defects Detection using Anomaly Detection
+
+This project aims to develop outlier or novelty detection models that can detect casting defects. The difference between outlier and novelty detection is as follows:<br>
+Source: [2.7. Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html)
+
+<strong>Outlier detection</strong>:
+The training data contains outliers which are defined as observations that are far from the others. Outlier detection estimators thus try to fit the regions where the training data is the most concentrated, ignoring the deviant observations.
+
+<strong>Novelty detection</strong>:
+The training data is not polluted by outliers and we are interested in detecting whether a new observation is an outlier. In this context an outlier is also called a novelty.
+
+# Casting Defects with Isolation Forest (Outlier Detection)
+
+The first model that we will be using is isolation forest. For this model, we will apply anomaly detection method.
+
+import os
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report, accuracy_score
+from sklearn.ensemble import IsolationForest
+
+The images that we will work with are greyscale images. Let's examine one image from the list of images.
+
+filePath = os.path.join('casting_512x512', 'def_front')
+p1 = os.listdir(filePath)[10]
+
+## Feature Engineering
+
+ Let's study its greyscale distribution.
+
+img = cv2.imread(filePath + '\\' + p1)
+hist = cv2.calcHist([img],[0],None,[256],[0,256])
+print(hist.shape)
+
+As it is a greyscale image, it has 256 values/features.
+
+img = cv2.imread(filePath + '\\' + p1)
+plt.figure(figsize=(20, 12))
+plt.hist(img.ravel(),256,[0,256])
+plt.show()
+
+Let's normalise the histogram values to make them comparable.
+
+# normalize the histogram
+hist /= hist.sum()
+
+# plot the normalized histogram
+plt.figure(figsize=(20, 12))
+plt.title("Grayscale Histogram (Normalized)", fontsize=16)
+plt.xlabel("Bins", fontsize=14)
+plt.ylabel("% of Pixels", fontsize=14)
+plt.plot(hist)
+plt.xticks(fontsize=12)
+plt.yticks(fontsize=12)
+plt.xlim([0, 256])
+plt.show()
+
+def quantify_image(img):
+    # compute a greyscale histogram over an image and normalize it
+    hist = cv2.calcHist([img],[0],None,[256],[0,256])
+    hist = cv2.normalize(hist, hist).flatten()
+    return hist
+
+def transform_data_from_path(imagePath):
+    # convert all images in the imagePath
+    # to greyscale histogram values (normalised)
+    data = []
+
+    # loop over the imagePath directory
+    for imageName in os.listdir(imagePath):
+        # load the image
+        image = cv2.imread(imagePath + '\\' + imageName)
+        # quantify the image and update the data list
+        features = quantify_image(image)
+        data.append(features)
+    return np.array(data)
+
+# The paths to the images
+defect_path = os.path.join('casting_512x512', 'def_front')
+normal_path = os.path.join('casting_512x512', 'ok_front')
+
+defect = transform_data_from_path(defect_path)
+normal = transform_data_from_path(normal_path)
+
+print('Defect:', len(defect))
+print('Normal:', len(normal))
+
+For easy splitting of data, we will reduce the size of the defective casting so that it is equal to that of normal casting.
+
+defect = defect[:519]
+print(len(defect))
+
+defect_train, defect_test = train_test_split(defect, test_size=0.2, random_state=42)
+normal_train, normal_test = train_test_split(normal, test_size=0.2, random_state=42)
+
+print('Defect')
+print('Train:', len(defect_train))
+print('Test:', len(defect_test))
+print()
+print('Normal')
+print('Train:', len(normal_train))
+print('Test:', len(normal_test))
+
+train = np.concatenate((normal_train, defect_train), axis=0)
+print(train.shape)
+
+## Model Training
+
+model = IsolationForest(n_estimators=100, 
+                        contamination=len(defect_train)/len(train), 
+                        random_state=42,
+                        max_features=int(np.sqrt(256)),
+                        n_jobs=-1)
+model.fit(train)
+
+## Model Testing
+
+Let's determine the precision, recall, and accuracy.
+
+test = np.concatenate((normal_test, defect_test), axis=0)
+print(test.shape)
+
+A predicted value of 1 means normal casting while -1 means defective casting. To ease metrics evaluation later, we will create a list of actual test labels.
+
+test_labels = np.ones(len(test))
+test_labels[-len(defect_test):] = -1
+
+# 1 means normal casting while -1 means defective casting
+preds = model.predict(test)
+
+print(classification_report(test_labels, preds, target_names=['Defective', 'Normal']))
+
+We can see our initial Isolation Forest model does not perform well. Let's tune the n_trees hyperparameter.
+
+## Hyperparameter Tuning
+
+optimal_nt = 0
+max_accuracy = -1
+for n_trees in range(30, 50, 1): 
+    model = IsolationForest(n_estimators=n_trees, 
+                            contamination=len(defect_train)/len(train), 
+                            random_state=42,
+                            max_features=int(np.sqrt(256)),
+                            n_jobs=-1)
+    model.fit(train)
+    preds = model.predict(test)
+    accuracy = accuracy_score(test_labels, preds)
+    if(accuracy > max_accuracy):
+        max_accuracy = accuracy
+        optimal_nt = n_trees
+    print(f'n_trees: {n_trees}, accuracy: {accuracy_score(test_labels, preds)}')
+
+The best isolation forest model occurs at n_trees = 40, but the accuracy of 0.58 is still low.
+
+model = IsolationForest(n_estimators=optimal_nt, 
+                        contamination=len(defect_train)/len(train), 
+                        random_state=42,
+                        max_features=int(np.sqrt(256)),
+                        n_jobs=-1)
+model.fit(train)
+preds = model.predict(test)
+print(classification_report(test_labels, preds, target_names=['Defective', 'Normal']))
+
+With further tuning, Isolation Forest model does not work well on the image set.
+

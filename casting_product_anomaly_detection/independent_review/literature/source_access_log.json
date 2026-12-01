@@ -1,0 +1,142 @@
+[
+  {
+    "id": "patchcore_paper",
+    "url": "https://arxiv.org/html/2106.08265v2",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:10Z",
+    "http_status": 200,
+    "file": "literature\\patchcore_paper.txt",
+    "sha256": "5d97e07d4c23cf5c65ee1903b859719551e26425c57b344ca5003fdc4f141e6f",
+    "bytes": 392542
+  },
+  {
+    "id": "patchcore_official",
+    "url": "https://raw.githubusercontent.com/amazon-science/patchcore-inspection/main/src/patchcore/patchcore.py",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:11Z",
+    "http_status": 200,
+    "file": "literature\\patchcore_official.py",
+    "sha256": "70cb638cd78692159e4a210424b37763558e8af8969109ef3d83765c351f3027",
+    "bytes": 11936
+  },
+  {
+    "id": "patchcore_common",
+    "url": "https://raw.githubusercontent.com/amazon-science/patchcore-inspection/main/src/patchcore/common.py",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:12Z",
+    "http_status": 200,
+    "file": "literature\\patchcore_common.py",
+    "sha256": "e18e05d976f029ecad1fe786c270fdb8d6f2f1bf69d466f22f90704154e7fe7d",
+    "bytes": 13406
+  },
+  {
+    "id": "patchcore_sampler",
+    "url": "https://raw.githubusercontent.com/amazon-science/patchcore-inspection/main/src/patchcore/sampler.py",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:12Z",
+    "http_status": 200,
+    "file": "literature\\patchcore_sampler.py",
+    "sha256": "39612cd2b486865ece304348f740f4bc700a1c2e8684fbab3c2ed016c7801f2d",
+    "bytes": 6961
+  },
+  {
+    "id": "hit_milf_2023",
+    "url": "https://www.mdpi.com/1424-8220/23/2/988",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:13Z",
+    "http_status": 200,
+    "file": "literature\\hit_milf_2023.txt",
+    "sha256": "78d7e9f4f1a527784aa5726fecc6b2e0e4e6ababf4c3fa2ee486735103d1ff9e",
+    "bytes": 596661
+  },
+  {
+    "id": "lim_2025",
+    "url": "https://www.jkiie.org/_common/do.php?a=full&aidx=46060&b=21&bidx=4170",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:14Z",
+    "http_status": 200,
+    "file": "literature\\lim_2025.txt",
+    "sha256": "5b0214f206525d8bc302a232137d9850fd303d6b8280b4a3f576f0be8213c1cc",
+    "bytes": 172308
+  },
+  {
+    "id": "kwak_2026",
+    "url": "https://link.springer.com/article/10.1007/s40684-026-00871-z",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:15Z",
+    "http_status": 200,
+    "file": "literature\\kwak_2026.txt",
+    "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+    "bytes": 3038
+  },
+  {
+    "id": "casting_masks_readme",
+    "url": "https://raw.githubusercontent.com/orail-inha/Casting-impeller-dataset/main/README.md",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:16Z",
+    "http_status": 200,
+    "file": "literature\\casting_masks_readme.txt",
+    "sha256": "be7488bf4ac6754241876a92c07508cb35ac7d72fb09be21a2db76d33d14e166",
+    "bytes": 1354
+  },
+  {
+    "id": "public_code_readme",
+    "url": "https://raw.githubusercontent.com/YoNG-Zaii/Casting-Products-Defects-Detection/main/README.md",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:16Z",
+    "http_status": 200,
+    "file": "literature\\public_code_readme.txt",
+    "sha256": "c4786145539ded7ca761e603b4e9ebfac8e660d1f9d1cfe8ef461af80da1e7c5",
+    "bytes": 4379
+  },
+  {
+    "id": "public_code_IF",
+    "url": "https://raw.githubusercontent.com/YoNG-Zaii/Casting-Products-Defects-Detection/main/Isolation%20Forest.ipynb",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:17Z",
+    "http_status": 200,
+    "file": "literature\\public_code_IF.txt",
+    "sha256": "f1795c7532b0a6b78f98478db0347c374f9e46248b225dad5948f33e8ab54f89",
+    "bytes": 147065
+  },
+  {
+    "id": "public_code_AE",
+    "url": "https://raw.githubusercontent.com/YoNG-Zaii/Casting-Products-Defects-Detection/main/Autoencoder.ipynb",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:18Z",
+    "http_status": 200,
+    "file": "literature\\public_code_AE.txt",
+    "sha256": "e22f084d86942c689d0f6c3a1412aee76ce8e45fce2b20d925a120b23d23abe8",
+    "bytes": 221104
+  },
+  {
+    "id": "mvtec_c",
+    "url": "https://just.ustc.edu.cn/article/cstr/32290.14.JUSTC-2022-0165",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:19Z",
+    "http_status": 200,
+    "file": "literature\\mvtec_c.txt",
+    "sha256": "6e39233289ef21bb1fc0b0cda8291f2307cdd7481c18391e7839492a79e0c5d0",
+    "bytes": 293179
+  },
+  {
+    "id": "mvtec_ad2",
+    "url": "https://arxiv.org/abs/2503.21622",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:21Z",
+    "http_status": 200,
+    "file": "literature\\mvtec_ad2.txt",
+    "sha256": "b2bc6c5d66df67e373760130a1c0cbcd858f1fcd77cbde3dcc68468ed2afa6e4",
+    "bytes": 44159
+  },
+  {
+    "id": "kaggle_metadata",
+    "url": "https://www.kaggle.com/api/v1/datasets/list?search=real-life-industrial-dataset-of-casting-product",
+    "access_date_local": "2026-11-30 Asia/Taipei (session date)",
+    "access_utc": "2026-11-30T15:52:22Z",
+    "http_status": 200,
+    "file": "literature\\kaggle_metadata.txt",
+    "sha256": "9db054d62c58c76b4c4fe0ce135945feb5d8489ab96e38d53816ed2ae7526bfa",
+    "bytes": 6903
+  }
+]

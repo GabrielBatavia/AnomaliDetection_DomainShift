@@ -1,0 +1,201 @@
+# Casting Defects with Autoencoders (Novelty Detection)
+
+Now, we will be using autoencoder, a type of neural network.
+This project is heavily influenced by the tutorial on autoencoders by official TensorFlow docs: [Intro to Autoencoders](https://www.tensorflow.org/tutorials/generative/autoencoder).
+
+import os
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+from sklearn.metrics import accuracy_score, classification_report
+from sklearn.model_selection import train_test_split
+
+from tensorflow.keras import layers, losses, Sequential
+from tensorflow.keras.models import Model
+from tensorflow.math import less
+
+## Data Transformation
+
+def quantify_image(img):
+    # compute a greyscale histogram over an image and normalize it
+    hist = cv2.calcHist([img],[0],None,[256],[0,256])
+    hist = cv2.normalize(hist, hist).flatten()
+    return hist.tolist()
+
+def transform_data_from_path(imagePath):
+    # convert all images in the imagePath
+    # to greyscale histogram values (normalised)
+    data = []
+
+    # loop over the imagePath directory
+    for imageName in os.listdir(imagePath):
+        # load the image
+        image = cv2.imread(imagePath + '\\' + imageName)
+        # quantify the image and update the data list
+        features = quantify_image(image)
+        data.append(features)
+    return np.array(data)
+
+As deep learning performs better for large datasets, we will use the augmented image set instead of raw image set.
+
+# The paths to the images
+defect_path = os.path.join('casting_data', 'train', 'def_front')
+normal_path = os.path.join('casting_data', 'train', 'ok_front')
+
+defect = transform_data_from_path(defect_path)
+normal = transform_data_from_path(normal_path)
+
+print('Defect:', len(defect))
+print('Normal:', len(normal))
+
+As we are using <strong>novelty detection</strong> method, we will train the autoencoder using only the normal casting. So, we will separate the normal casting from the defected casting.
+
+normal_train, normal_test = train_test_split(normal, test_size=0.2, random_state=42)
+defect_train, defect_test = train_test_split(defect, test_size=0.2, random_state=42)
+
+print('Normal')
+print('Train:', len(normal_train))
+print('Test:', len(normal_test))
+
+print()
+print('Defective')
+print('Train:', len(defect_train))
+print('Test:', len(defect_test))
+
+Let's plot a normal casting greyscale histogram.
+
+plt.hist(normal_train[0])
+plt.title("A Normal Casting Greyscale Histogram")
+plt.show()
+
+plt.hist(defect_train[0])
+plt.title("A Defective Casting Greyscale Histogram")
+plt.show()
+
+## Model Training
+
+class NoveltyDetector(Model):
+  def __init__(self):
+    super(NoveltyDetector, self).__init__()
+    self.encoder = Sequential([
+      layers.Dense(128, activation="relu"),
+      layers.Dense(64, activation="relu"),
+      layers.Dense(32, activation="relu"),
+    ])
+
+    self.decoder = Sequential([
+      layers.Dense(64, activation="relu"),
+      layers.Dense(128, activation="relu"),
+      layers.Dense(256, activation="sigmoid")
+    ])
+
+  def call(self, x):
+    encoded = self.encoder(x)
+    decoded = self.decoder(encoded)
+    return decoded
+
+autoencoder = NoveltyDetector()
+autoencoder.compile(optimizer='adam', loss='mae')
+
+The autoencoder is trained using only the normal casting, but is evaluated using the full test set.
+
+test = np.concatenate((normal_test, defect_test), axis=0)
+
+# True means normal casting while False means defective casting
+test_labels = np.full(len(test), True, dtype=bool)
+test_labels[-len(defect_test):] = False
+
+print(len(test))
+
+history = autoencoder.fit(normal_train, normal_train, 
+          epochs=30, 
+          batch_size=32,
+          validation_data=(test, test),
+          shuffle=False,
+          verbose=0)
+
+plt.plot(history.history["loss"], label="Training Loss")
+plt.plot(history.history["val_loss"], label="Validation Loss")
+plt.legend()
+
+Now, we have the trained model. Let's see how the model performs on one normal casting and one defective casting images.
+
+encoded_data = autoencoder.encoder(normal_test).numpy()
+decoded_data = autoencoder.decoder(encoded_data).numpy()
+
+# Plot and compare the original and reconstructed first image for normal casting
+plt.plot(normal_test[0], 'b')
+plt.plot(decoded_data[0], 'r')
+plt.fill_between(np.arange(256), decoded_data[0], normal_test[0], color='lightcoral')
+plt.legend(labels=["Input", "Reconstruction", "Error"])
+plt.show()
+
+It seems like the reconstruction error for one normal casting image is low. Let's do the same for defective casting image.
+
+encoded_data = autoencoder.encoder(defect_test).numpy()
+decoded_data = autoencoder.decoder(encoded_data).numpy()
+
+# Plot and compare the original and reconstructed first image for defective casting
+plt.plot(defect_test[0], 'b')
+plt.plot(decoded_data[0], 'r')
+plt.fill_between(np.arange(256), decoded_data[0], defect_test[0], color='lightcoral')
+plt.legend(labels=["Input", "Reconstruction", "Error"])
+plt.show()
+
+In contrast, the reconstruction error for one defective casting image is higher. We can use this observation to detect defective casting.
+
+## Detect Anomalies/Novelty
+
+We will detect anomalies by calculating whether the reconstruction loss is greater than a fixed threshold. For this, we will calculate the mean average error for normal samples from the training set, then classify future examples as anomalous (defective) if the reconstruction error is higher than one standard deviation from the training set.
+
+reconstructions = autoencoder.predict(normal_train)
+train_loss = losses.mae(reconstructions, normal_train)
+
+plt.hist(train_loss[None,:], bins=50)
+plt.xlabel("Train loss")
+plt.ylabel("No of examples")
+plt.show()
+
+The reconstruction errors for the train samples are concentrated between 0.006 and 0.010.
+
+threshold = np.mean(train_loss) + np.std(train_loss)
+print("Threshold: ", threshold)
+
+reconstructions = autoencoder.predict(defect_test)
+test_loss = losses.mae(reconstructions, defect_test)
+
+plt.hist(test_loss[None, :], bins=50)
+plt.xlabel("Test loss")
+plt.ylabel("No of examples")
+plt.show()
+
+The reconstruction errors for the defective test samples are concentrated between 0.012 and 0.019.
+
+reconstructions = autoencoder.predict(test)
+loss = losses.mae(reconstructions, test)
+preds = less(loss, threshold)
+
+print(classification_report(test_labels, preds, target_names=['Defective', 'Normal']))
+
+Compared to all other models, we can see that autoencoder model achieves a high accuracy of 0.91. The recalls for both defective and normal casting are also high, at 0.99 and 0.82 respectively.
+
+Now, we will try the threshold values in the range of [0.01, 0.013).
+
+optimal_th = 0
+max_accuracy = -1
+for threshold in np.arange(0.01, 0.013, 0.0001):
+    preds = less(loss, threshold)
+    accuracy = accuracy_score(test_labels, preds)
+    if(accuracy > max_accuracy):
+        max_accuracy = accuracy
+        optimal_th = threshold
+    print(f'threshold: {threshold: .4f}, accuracy: {accuracy}')
+
+The best autoencoder model occurs at threshold = 0.0111 with accuracy of 0.94.
+
+preds = less(loss, optimal_th)
+print(classification_report(test_labels, preds, target_names=['Defective', 'Normal']))
+
+However, the best overall autoencoder model has one tradeoff. The recall for defective casting has decreased from 0.99 to 0.93 while that for normal casting has increased from 0.82 to 0.95.
+
