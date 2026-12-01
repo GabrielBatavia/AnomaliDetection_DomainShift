@@ -1,0 +1,24 @@
+{
+  "required_outputs": {
+    "INDEPENDENT_SCIENTIFIC_REVIEW_ID.md": true,
+    "TECHNICAL_REVIEW_ID.md": true,
+    "METHODOLOGICAL_REVIEW_ID.md": true,
+    "SCIENTIFIC_INSIGHTS_ID.md": true,
+    "RESEARCH_GAP_REVIEW_ID.md": true,
+    "REVIEWER_QUESTIONS_AND_ANSWERS_ID.md": true,
+    "THESIS_READINESS_ASSESSMENT_ID.md": true,
+    "CLAIM_VERIFICATION_MATRIX.csv": true,
+    "FINDINGS_REGISTER.csv": true
+  },
+  "findings": 40,
+  "claims": 60,
+  "defense_questions": 25,
+  "source_reference_errors": [],
+  "review_script_syntax_errors": [],
+  "fixture_failures": [],
+  "raw_image_errors": [],
+  "cartesian_complete": true,
+  "historical_integrity_pass": true,
+  "original_audit_manifest_pass": true,
+  "pass": true
+}

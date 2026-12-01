@@ -1,0 +1,54 @@
+{
+  "split_counts": {
+    "train": {
+      "0": 350
+    },
+    "validation": {
+      "0": 80
+    },
+    "test": {
+      "0": 89,
+      "1": 781
+    }
+  },
+  "split_id_duplicates": 0,
+  "baseline_rows": 870,
+  "label_mismatches": 0,
+  "baseline_nonfinite": 0,
+  "baseline_prediction_mismatches": 0,
+  "exp003_rows": 13050,
+  "exp003_conditions": [
+    "reference_1.00",
+    "brightness_0.60",
+    "brightness_0.75",
+    "brightness_0.90",
+    "brightness_1.10",
+    "brightness_1.25",
+    "brightness_1.40",
+    "gamma_0.70",
+    "gamma_0.85",
+    "gamma_1.15",
+    "gamma_1.40",
+    "contrast_0.70",
+    "contrast_0.85",
+    "contrast_1.15",
+    "contrast_1.30"
+  ],
+  "exp003_duplicate_keys": 0,
+  "exp003_nonfinite": 0,
+  "exp003_cartesian_complete": true,
+  "exp003_ids_match": true,
+  "exp003_label_mismatches": 0,
+  "exp003_prediction_mismatches": 0,
+  "reference_max_abs_diff_5dp_baseline": 5.00000000069889e-06,
+  "threshold_full_precision": 2.3677060484886168,
+  "threshold_saved_exp001": 2.36771,
+  "threshold_from_rounded_val_linear": 2.367703,
+  "validation_rejections": 4,
+  "manifest_hash_duplicates_original": {
+    "sha256": 0,
+    "decoded_pixel_hash": 0
+  },
+  "all_original_collection": true,
+  "split_reconstruction_match": true
+}

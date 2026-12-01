@@ -1,0 +1,12 @@
+{
+  "findings": 40,
+  "claims": 60,
+  "severity_counts": {
+    "INFORMATIONAL": 2,
+    "MAJOR": 14,
+    "MINOR": 3,
+    "MODERATE": 16,
+    "POSITIVE FINDING": 5
+  },
+  "request_sha256": "8ff6b58c355792ea76c5159c340b5d663735751dc9f3ffd4674b2b2ec3fa4a3d"
+}

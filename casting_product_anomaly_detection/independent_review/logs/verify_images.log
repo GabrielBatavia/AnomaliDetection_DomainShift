@@ -1,0 +1,15 @@
+{
+  "images": 1300,
+  "errors": [],
+  "file_hash_mismatches": 0,
+  "decoded_hash_mismatches": 0,
+  "duplicate_decoded_pixels": 0,
+  "all_512": true,
+  "all_channels_identical": true,
+  "max_abs_photometric_discrepancies": {
+    "mean_diff": 4.997558590957851e-06,
+    "sd_diff": 4.99860639280314e-06,
+    "entropy_diff": 4.994852921491599e-06,
+    "fg_mean_diff": 4.9987961006081605e-06
+  }
+}

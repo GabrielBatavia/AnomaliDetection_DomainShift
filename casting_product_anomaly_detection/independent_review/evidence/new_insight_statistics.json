@@ -1,0 +1,36 @@
+{
+  "nontrivial_condition_ids": [
+    "brightness_0.60",
+    "brightness_0.75",
+    "brightness_0.90",
+    "brightness_1.10",
+    "gamma_0.70",
+    "gamma_0.85",
+    "gamma_1.15",
+    "gamma_1.40",
+    "contrast_0.70",
+    "contrast_0.85",
+    "contrast_1.15"
+  ],
+  "normal_rejection_count_distribution": {
+    "0": 6,
+    "1": 32,
+    "2": 23,
+    "3": 9,
+    "4": 4,
+    "5": 4,
+    "6": 3,
+    "7": 2,
+    "8": 1,
+    "9": 1,
+    "10": 2,
+    "11": 2
+  },
+  "mean_rejection_count_baseline_FP": 8.5,
+  "mean_rejection_count_baseline_TN": 1.860759493670886,
+  "normal_ever_rejected_nontrivial": 83,
+  "baseline_score_vs_vulnerability_normal_spearman": 0.7712766082010108,
+  "defective_always_rejected": 772,
+  "defective_score_instability_max_abs_delta_median": 0.490316,
+  "max_pairwise_normal_delta_correlation_b06_c115": 0.1173311088328163
+}

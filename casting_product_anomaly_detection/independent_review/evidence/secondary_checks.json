@@ -1,0 +1,27 @@
+{
+  "cross_class_score_ties_by_condition": {
+    "brightness_0.60": 0,
+    "brightness_0.75": 0,
+    "brightness_0.90": 0,
+    "brightness_1.10": 0,
+    "brightness_1.25": 0,
+    "brightness_1.40": 0,
+    "contrast_0.70": 1,
+    "contrast_0.85": 0,
+    "contrast_1.15": 0,
+    "contrast_1.30": 0,
+    "gamma_0.70": 0,
+    "gamma_0.85": 0,
+    "gamma_1.15": 0,
+    "gamma_1.40": 0,
+    "reference_1.00": 0
+  },
+  "median_otsu_train_independent": 116.0,
+  "mean_corner_selected_fraction": 0.9957172100360577,
+  "independent_phash_candidate_count": 772,
+  "candidate_pair_set_exact_match": true,
+  "interpolation_pool_order_max_difference_toy": 6.7708330154418945,
+  "interpolation_pool_order_interior_max_difference_toy": 2.465277671813965,
+  "contrast_085_mcnemar_normal_raw": 0.015625,
+  "contrast_085_mcnemar_normal_holm": 0.125
+}

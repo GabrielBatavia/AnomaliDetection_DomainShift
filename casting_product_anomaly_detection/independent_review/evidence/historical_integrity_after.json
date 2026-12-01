@@ -1,0 +1,115 @@
+{
+  "checked_files": 17510,
+  "checked_bytes": 556587681,
+  "changed_files": [],
+  "missing_files": [],
+  "new_files_outside_review": [],
+  "all_historical_files_unchanged": true,
+  "audit002_preservation_manifest_checks": [
+    {
+      "path": "data/splits/train.csv",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "data/splits/validation.csv",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "data/splits/test.csv",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "data/splits/split_config.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "data/splits/split_verification.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "data/manifests/dataset_manifest.csv",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "data/manifests/download_manifest.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/models/patchcore.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/dataset/dataset.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/evaluation/metrics.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "scripts/run_baseline_experiment.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "scripts/verify_download.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "scripts/audit_dataset.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "scripts/create_splits.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/checkpoints/patchcore_model.pt",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/config.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/validation_scores.csv",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/predictions.csv",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/metrics.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/threshold.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "experiments/001_patchcore_baseline/environment.json",
+      "exists": true,
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+hypothetical_prevalence,precision,rejection_rate,assumption
+0.001,0.0087629975994659,0.11323950855284927,Fixed measured TPR/FPR transported hypothetically; not factory measurements
+0.01,0.08190200257669224,0.12115913047231293,Fixed measured TPR/FPR transported hypothetically; not factory measurements
+0.05,0.31732339613093186,0.1563574501143737,Fixed measured TPR/FPR transported hypothetically; not factory measurements
+0.1,0.4952787850500844,0.20035534966694962,Fixed measured TPR/FPR transported hypothetically; not factory measurements
+0.8977011494252873,0.9872611464968153,0.9022988505747127,Fixed measured TPR/FPR transported hypothetically; not factory measurements

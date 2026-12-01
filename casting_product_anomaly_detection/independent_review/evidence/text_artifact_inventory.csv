@@ -1,0 +1,98 @@
+path,lines,bytes,review_method
+src/dataset/dataset.py,55,1899,source read and targeted calculations
+src/evaluation/metrics.py,89,2877,source read and targeted calculations
+src/models/patchcore.py,265,11638,source read and targeted calculations
+src/utils/provenance.py,122,4788,source read and targeted calculations
+scripts/audit002_part1_preserve_and_dataset.py,342,14853,source read and targeted calculations
+scripts/audit002_part2_near_duplicates.py,264,11601,source read and targeted calculations
+scripts/audit002_part3_reproduction.py,441,19760,source read and targeted calculations
+scripts/audit_dataset.py,294,12538,source read and targeted calculations
+scripts/create_splits.py,167,6489,source read and targeted calculations
+scripts/download_dataset.py,36,1139,source read and targeted calculations
+scripts/inspect_env.py,61,2283,source read and targeted calculations
+scripts/run_baseline_experiment.py,449,20976,source read and targeted calculations
+scripts/run_exp002_photometric_bias.py,552,26032,source read and targeted calculations
+scripts/run_exp003_illumination_shift.py,851,44156,source read and targeted calculations
+scripts/smoke_test.py,126,6303,source read and targeted calculations
+scripts/smoke_test_exp003.py,168,7430,source read and targeted calculations
+scripts/verify_download.py,128,5307,source read and targeted calculations
+scripts/verify_download_v2.py,55,2204,source read and targeted calculations
+scripts/visual_analysis.py,166,7887,source read and targeted calculations
+docs/DATASET_LICENSE.md,37,2987,artifact/text inspection; CSV coverage varies by table
+docs/DATASET_SOURCE.md,64,3924,artifact/text inspection; CSV coverage varies by table
+docs/ENVIRONMENT_REPORT.md,87,4999,artifact/text inspection; CSV coverage varies by table
+docs/EVIDENCE_MANIFEST.md,54,4615,artifact/text inspection; CSV coverage varies by table
+docs/EVIDENCE_MANIFEST_02.md,28,5442,artifact/text inspection; CSV coverage varies by table
+docs/EXPERIMENT_LOG.md,85,5179,artifact/text inspection; CSV coverage varies by table
+docs/EXPERIMENT_LOG_02.md,26,3283,artifact/text inspection; CSV coverage varies by table
+docs/LANDASAN_TEORI_PATCHCORE_ID.md,182,15157,artifact/text inspection; CSV coverage varies by table
+docs/NEXT_STAGE_RECOMMENDATION_ID.md,29,3512,artifact/text inspection; CSV coverage varies by table
+docs/RESEARCH_CONTINUATION_MASTER_ID.md,71,7871,artifact/text inspection; CSV coverage varies by table
+docs/RESEARCH_DECISION_LOG.md,61,5313,artifact/text inspection; CSV coverage varies by table
+docs/RESEARCH_DECISION_LOG_02.md,33,3850,artifact/text inspection; CSV coverage varies by table
+docs/RESEARCH_GAP_ANALYSIS_ID.md,37,4728,artifact/text inspection; CSV coverage varies by table
+docs/RESEARCH_MASTER_DOCUMENT_ID.md,124,9399,artifact/text inspection; CSV coverage varies by table
+docs/SUPERVISOR_PROGRESS_REPORT_02_ID.md,39,4953,artifact/text inspection; CSV coverage varies by table
+docs/SUPERVISOR_PROGRESS_REPORT_ID.md,74,6321,artifact/text inspection; CSV coverage varies by table
+docs/VISUAL_DATASET_ANALYSIS_ID.md,72,5990,artifact/text inspection; CSV coverage varies by table
+references/LITERATURE_COMPARISON.csv,6,1841,artifact/text inspection; CSV coverage varies by table
+references/REFERENCE_REGISTER.md,79,5600,artifact/text inspection; CSV coverage varies by table
+references/code_references/CODE_REFERENCE_REGISTER.md,40,2877,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/config.yaml,27,768,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/environment.json,11,302,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/experiment_log.md,51,2599,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/metrics.json,19,469,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/predictions.csv,871,152884,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/threshold.json,10,315,artifact/text inspection; CSV coverage varies by table
+experiments/001_patchcore_baseline/validation_scores.csv,81,6605,artifact/text inspection; CSV coverage varies by table
+experiments/002_baseline_reproduction/reproduction_a/reproA_score_comparison.csv,871,64540,artifact/text inspection; CSV coverage varies by table
+experiments/002_baseline_reproduction/reproduction_a/reproA_summary.json,30,973,artifact/text inspection; CSV coverage varies by table
+experiments/002_baseline_reproduction/reproduction_b/reproB_predictions_comparison.csv,871,64534,artifact/text inspection; CSV coverage varies by table
+experiments/002_baseline_reproduction/reproduction_b/reproB_summary.json,40,1303,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/class_statistics.csv,55,5578,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/config.yaml,13,367,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/correlation_results.csv,22,2900,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/diagnostic_baseline_metrics.csv,6,976,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/diagnostic_predictions.csv,871,76197,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/EXP002_REPORT_ID.md,88,9696,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/outcome_group_photometrics.csv,25,1539,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/photometric_features.csv,1301,332937,artifact/text inspection; CSV coverage varies by table
+experiments/003_photometric_bias_analysis/statistical_tests.csv,19,3845,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/checkpoint_provenance.json,11,723,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/condition_metrics.csv,18,2213,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/confidence_intervals.csv,85,5963,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/config.yaml,37,771,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/EXP003_REPORT_ID.md,73,8990,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/experiment_log.md,7,442,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/image_quality_statistics.csv,46,5430,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/metric_differences.csv,18,1479,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/paired_score_changes.csv,35,3267,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/per_image_predictions.csv,13051,2206020,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/prediction_transitions.csv,18,1074,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/protocol_manifest.json,46,987,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/smoke_test_exp003.json,83,2251,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/statistical_results.csv,15,2814,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/transformation_manifest.csv,16,729,artifact/text inspection; CSV coverage varies by table
+experiments/004_illumination_shift_stress_test/visual_panels/visual_panel_manifest.csv,9,1700,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/AUDIT002_FINAL_REPORT_ID.md,74,9054,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/checkpoint_inspection.json,48,1237,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/dataset_integrity_verification.json,41,1374,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/DATA_LEAKAGE_REVIEW_ID.md,70,6423,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/EXP001_ORIGINAL_ARTIFACT_MANIFEST.json,135,5498,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/heatmap_scale_config.json,22,685,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/HEATMAP_VISUALIZATION_REPORT_ID.md,58,5390,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/kaggle_metadata_evidence.json,12,517,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/metric_verification.csv,15,821,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/near_duplicate_review.csv,773,273383,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/near_duplicate_summary.json,23,828,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/PATCHCORE_IMPLEMENTATION_AUDIT_ID.md,40,9378,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/recomputed_metrics.json,27,809,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/threshold_verification.json,8,339,artifact/text inspection; CSV coverage varies by table
+outputs/audit002/corrected_heatmaps/corrected_heatmap_manifest.csv,29,5659,artifact/text inspection; CSV coverage varies by table
+outputs/data_audit/cross_label_duplicates.csv,1,2,artifact/text inspection; CSV coverage varies by table
+outputs/data_audit/DATASET_AUDIT_REPORT.md,77,5236,artifact/text inspection; CSV coverage varies by table
+outputs/data_audit/dataset_statistics.json,46,855,artifact/text inspection; CSV coverage varies by table
+outputs/data_audit/exact_duplicates.csv,129,29130,artifact/text inspection; CSV coverage varies by table
+outputs/data_audit/near_duplicate_candidates.csv,773,226130,artifact/text inspection; CSV coverage varies by table
+outputs/reports/BASELINE_VISUAL_REPORT_ID.md,74,5266,artifact/text inspection; CSV coverage varies by table
+logs/SMOKE_TEST_REPORT.md,24,1525,artifact/text inspection; CSV coverage varies by table

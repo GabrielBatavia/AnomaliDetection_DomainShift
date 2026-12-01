@@ -1,0 +1,157 @@
+{
+  "tests": {
+    "synthetic_brightness_1.4": {
+      "pass": true,
+      "details": {
+        "clipped_low": 0.0,
+        "clipped_high": 0.3333333333333333
+      }
+    },
+    "synthetic_brightness_0.6": {
+      "pass": true,
+      "details": {
+        "clipped_low": 0.0,
+        "clipped_high": 0.0
+      }
+    },
+    "synthetic_gamma_0.7": {
+      "pass": true,
+      "details": {
+        "clipped_low": 0.0,
+        "clipped_high": 0.0
+      }
+    },
+    "synthetic_contrast_1.3": {
+      "pass": true,
+      "details": {
+        "clipped_low": 0.3333333333333333,
+        "clipped_high": 0.3333333333333333
+      }
+    },
+    "identity_array_reference": {
+      "pass": true,
+      "details": null
+    },
+    "identity_array_brightness": {
+      "pass": true,
+      "details": null
+    },
+    "identity_array_gamma": {
+      "pass": true,
+      "details": null
+    },
+    "identity_array_contrast": {
+      "pass": true,
+      "details": null
+    },
+    "identity_actual_input_tensors": {
+      "pass": true,
+      "details": {
+        "images": 6,
+        "conditions": 4
+      }
+    },
+    "coreset_small_farthest_first": {
+      "pass": true,
+      "details": {
+        "selected_indices": [
+          2,
+          4,
+          3,
+          0
+        ]
+      }
+    },
+    "coreset_degenerate_duplicate_selection_reproduced": {
+      "pass": true,
+      "details": {
+        "note": "No exclusion mask; duplicate vectors can be selected when all residual distances are zero. Not evidence that historical bank repeats."
+      }
+    },
+    "checkpoint_banks_exact_equal": {
+      "pass": true,
+      "details": {
+        "shape": [
+          5000,
+          1536
+        ],
+        "max_diff": 0.0,
+        "sha256": "aeeb755bbfa1df5c5ef187525588a9a41e85eee836735f35e4430a95c881cc31",
+        "unique_vectors": 5000
+      }
+    },
+    "reproB_provenance_hashes_current": {
+      "pass": true,
+      "details": {
+        "training_split_sha256": true,
+        "dataset_manifest_sha256": true,
+        "patchcore_source_sha256": true,
+        "dataset_source_sha256": true
+      }
+    },
+    "provenance_guard_accepts_tampered_memory_fixture": {
+      "pass": true,
+      "details": {
+        "meaning": "Confirmed coverage gap, not evidence of corruption in saved historical bank"
+      }
+    },
+    "cached_backbone_file_hash_prefix": {
+      "pass": true,
+      "details": {
+        "sha256": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+        "caveat": "Matches published filename prefix; original checkpoint did not save a backbone hash"
+      }
+    },
+    "backbone_eval_frozen_buffers": {
+      "pass": true,
+      "details": {
+        "batch_images": 6
+      }
+    },
+    "feature_grid_shape": {
+      "pass": true,
+      "details": {
+        "shape": [
+          6,
+          1024,
+          1536
+        ],
+        "spatial": [
+          32,
+          32
+        ]
+      }
+    },
+    "cdist_vs_float64_direct": {
+      "pass": true,
+      "details": {
+        "queries": 40,
+        "bank_vectors": 5000,
+        "max_abs_diff": 4.470348358154297e-06
+      }
+    },
+    "chunking_score_equivalence": {
+      "pass": true,
+      "details": {
+        "max_abs_diff": 0.0
+      }
+    },
+    "bounded_saved_checkpoint_inference": {
+      "pass": true,
+      "details": {
+        "max_abs_diff_5dp_csv": 0.00042422729492175293,
+        "images": [
+          "casting_512x512_ok_front_cast_ok_0_2614",
+          "casting_512x512_ok_front_cast_ok_0_1936",
+          "casting_512x512_ok_front_cast_ok_0_8113",
+          "casting_512x512_ok_front_cast_ok_0_9393",
+          "casting_512x512_def_front_cast_def_0_4590",
+          "casting_512x512_def_front_cast_def_0_5700"
+        ],
+        "device": "cuda",
+        "note": "Batch shape numerical variation; not full independent reproduction"
+      }
+    }
+  },
+  "failed_assertions": []
+}

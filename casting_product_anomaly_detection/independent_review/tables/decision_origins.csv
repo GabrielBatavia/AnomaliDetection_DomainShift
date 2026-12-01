@@ -1,0 +1,13 @@
+﻿decision,source_path,source_line,origin,limitation
+Dataset satu kategori,docs/RESEARCH_DECISION_LOG.md,9,Eksplisit; arahan akademik dan feasibility,Tidak memilih metadata domain atau physical IDs
+Eksklusi augmented collection,docs/RESEARCH_DECISION_LOG.md,16,Eksplisit; risiko keturunan dan convenience,Tidak membuktikan physical independence original collection
+Normal-only,docs/RESEARCH_DECISION_LOG.md,25,Literatur dan target novelty,Pernyataan supervised defect training selalu salah terlalu umum
+WRN50-2 layer2/3,src/models/patchcore.py,39,Literatur; implementasi pretrained,Kesamaan backbone bukan kesamaan deskriptor
+Input256 danbank5000,scripts/run_baseline_experiment.py,43,Engineering/resource; tanpa optimum study,"Batas metode/komputasi, tidak dituning reviewer"
+350/80/89 split,scripts/create_splits.py,42,Engineering; validasi terpisah,Tidak ada power analysis atau group split
+P95 threshold,scripts/run_baseline_experiment.py,71,Eksplisit sebelum test pass dalam source,Tidak ada pra-registrasi atau biaya operasional
+Directional darkness diagnostic,scripts/run_exp002_photometric_bias.py,328,Sesudah observasi test; dinyatakan exploratory,Bukan baseline konfirmasi independen
+MaskI>=116,scripts/run_exp002_photometric_bias.py,149,Train-derived tetapi asumsi foreground undocumented,Pemilihan arah mask bukan semantic segmentation
+Grid perturbasi,scripts/run_exp003_illumination_shift.py,241,Eksplisit frozen source; severity pragmatic,Tidak matched tingkat perubahan atau physical validation
+Interpretasi dua mekanisme,docs/RESEARCH_GAP_ANALYSIS_ID.md,25,Post-result interpretation,Bukan mekanisme yang diuji terpisah
+Batas EXP004,independent_review/evidence/review_request.txt,1,Instruksi eksplisit pengguna,Tidak ada pengembangan di review

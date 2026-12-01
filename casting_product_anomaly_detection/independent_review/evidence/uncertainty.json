@@ -1,0 +1,61 @@
+{
+  "baseline_auroc_bootstrap95": [
+    0.995065387216044,
+    0.9991655756808471
+  ],
+  "fpr_wilson95": [
+    0.06218743336655998,
+    0.1946101129401976
+  ],
+  "fnr_wilson95": [
+    0.0035255581772580718,
+    0.01665872062536477
+  ],
+  "assumptions": "IID image resampling, conditional on one split, backbone and memory bank; physical capture dependence unresolved",
+  "bootstrap_seed": 20261130,
+  "bootstrap_resamples": 3000,
+  "threshold_bootstrap95_rounded_input": [
+    2.32928,
+    2.48583
+  ],
+  "threshold_percentile_methods": {
+    "linear": 2.367703,
+    "lower": 2.36756,
+    "higher": 2.37042,
+    "nearest": 2.36756,
+    "midpoint": 2.36899
+  },
+  "upper_order_scores": [
+    2.32928,
+    2.33095,
+    2.33149,
+    2.33388,
+    2.34863,
+    2.36756,
+    2.37042,
+    2.38868,
+    2.48583,
+    2.56269
+  ],
+  "binomial_p_ge10_if_known_FPR_05": 0.013494207871302184,
+  "fisher_val_test_FPR_two_sided": 0.1700575899079501,
+  "fisher_caveat": "Descriptive only: validation rejections are constrained by calibration; not an independent Bernoulli sample at an externally fixed threshold.",
+  "iid_order_stat_predictive_P_test_FP_ge10_bounds": [
+    0.060327146527063724,
+    0.1165080495501214
+  ],
+  "population_tail95_bounds_order_76_77": {
+    "tail_at_X76_beta95": [
+      0.02060307230201024,
+      0.12309873644315296
+    ],
+    "tail_at_X77_beta95": [
+      0.013789393976461804,
+      0.10570198501650858
+    ]
+  },
+  "descriptive_test_FPR_at_bootstrap_tau_endpoints": [
+    0.16853932584269662,
+    0.011235955056179775
+  ]
+}

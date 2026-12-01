@@ -1,0 +1,1698 @@
+# INDEPENDENT SCIENTIFIC RESEARCH REVIEW
+## Critical Technical, Methodological, Statistical, and Scientific Assessment of an Undergraduate Industrial Visual Anomaly Detection Research Project
+
+---
+
+## 1. Your Role
+
+Act as an independent scientific reviewer with expertise in:
+
+- Computer vision.
+- Industrial visual inspection.
+- Unsupervised and one-class anomaly detection.
+- Deep learning and feature-based anomaly detection.
+- PatchCore and nearest-neighbor anomaly scoring.
+- Image processing and photometric transformations.
+- Domain shift and distribution robustness.
+- Experimental design.
+- Applied statistics.
+- Research software engineering.
+- Scientific reproducibility.
+- Academic peer review.
+
+Assume the role of a critical external researcher reviewing an undergraduate thesis (Indonesian Skripsi S1).
+
+You are NOT the original research developer.
+
+You are NOT responsible for defending the existing research decisions.
+
+You are NOT required to agree with the previous AI agents, researcher, or existing documentation.
+
+Your purpose is to determine whether the research is technically correct, scientifically meaningful, methodologically defensible, and supported by actual evidence.
+
+You must actively search for problems that previous agents may have overlooked, including problems that could invalidate our central research conclusions.
+
+Equally importantly, identify meaningful scientific insights that may already exist within the completed experiments but have not yet been recognized or discussed.
+
+Do not merely perform a technical audit.
+
+Think like a demanding academic reviewer who is genuinely interested in understanding the research.
+
+---
+
+## 2. Strict Scope Restriction
+
+The researcher has explicitly decided to pause research development.
+
+The current research ends at:
+
+- EXP001 — Original PatchCore Baseline.
+- AUDIT002 — Independent Baseline Verification.
+- EXP002 — Photometric Bias Investigation.
+- EXP003 — Controlled Illumination Shift Stress Test.
+
+EXP004 has NOT been authorized.
+
+You must NOT:
+
+- Implement mitigation methods.
+- Develop new anomaly detection architectures.
+- Conduct a new full-scale research experiment.
+- Train additional candidate models.
+- Optimize existing model hyperparameters.
+- Apply CLAHE as a new mitigation experiment.
+- Change the existing dataset split.
+- Modify the original dataset.
+- Replace the existing model implementation.
+- Overwrite any previous experiment artifacts.
+- Silently correct existing research results.
+- Automatically continue the research roadmap.
+- Attempt to produce better performance numbers.
+
+You may create isolated reviewer scripts, unit tests, independent calculations, diagnostic plots, and narrowly scoped verification tests when necessary to establish the correctness of existing results.
+
+These are permitted only as review activities.
+
+Any substantial additional research experiment must be proposed in the review report rather than executed.
+
+The purpose of this assignment is to understand and evaluate what has already been done.
+
+---
+
+## 3. Research Directory
+
+Inspect the existing research project:
+
+`F:\SkripsiIndo\casting_product_anomaly_detection`
+
+Verify the actual filesystem and existing drive mappings.
+
+Previous execution may have involved Windows SUBST mappings between F: and D:.
+
+Do not assume that the paths described in historical reports remain valid.
+
+Do not modify the original project.
+
+Create an isolated review directory:
+
+`F:\SkripsiIndo\casting_product_anomaly_detection\independent_review`
+
+Suggested structure:
+
+```text
+independent_review/
+├── README.md
+├── scripts/
+├── tests/
+├── evidence/
+├── figures/
+├── tables/
+├── literature/
+├── logs/
+└── reports/
+```
+
+All files generated during this review must remain inside this directory.
+
+Before and after the review, verify the integrity of important historical research artifacts using SHA-256 hashes.
+
+---
+
+## 4. Research Background
+
+The research originally investigated industrial anomaly detection under domain shift using the MIMII DUE acoustic dataset.
+
+Following academic supervisor discussions, the research transitioned to industrial visual anomaly detection because the laboratory requires a computer vision-related research topic.
+
+Preliminary experiments were previously conducted using PatchCore and MVTec AD 2, including illumination-related experiments.
+
+The latest supervisor requirements were:
+
+1. Industrial visual anomaly detection is acceptable.
+2. The research must remain feasible for an undergraduate thesis.
+3. The dataset should contain one industrial object category, or at most a few categories.
+4. Normal and defective conditions should preferably be visually distinguishable.
+5. The student must understand the theoretical foundation.
+6. The research must produce actual experimental evidence.
+
+After comparing several datasets, the researcher selected:
+
+**Casting Product Image Data for Quality Inspection.**
+
+Official source:
+
+https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product/data
+
+The dataset contains images of industrial submersible pump impellers.
+
+The research uses the original unaugmented collection:
+
+`casting_512x512`
+
+Expected composition:
+
+- 519 normal images.
+- 781 defective images.
+- 1,300 total images.
+- 512 × 512 original resolution.
+
+The separate augmented `casting_data` collection is excluded from the primary research experiments.
+
+The research uses a normal-only anomaly detection protocol rather than conventional supervised binary classification.
+
+The long-term research interest is industrial domain shift, particularly the effect of simulated illumination changes on anomaly detection performance.
+
+Do not assume that this research direction is automatically appropriate simply because it has already been selected.
+
+Evaluate it independently.
+
+---
+
+## 5. Historical Experiment Summary
+
+The following information comes from previous research reports.
+
+Treat all reported numbers, interpretations, and conclusions as claims requiring verification rather than unquestionable facts.
+
+### EXP001 — Original Baseline
+
+Reported dataset split:
+
+| Split | Normal | Defective |
+|---|---:|---:|
+| Training | 350 | 0 |
+| Validation | 80 | 0 |
+| Testing | 89 | 781 |
+
+Reported model configuration:
+
+- WideResNet50-2 pretrained on ImageNet.
+- Frozen backbone.
+- Feature layers: layer2 and layer3.
+- Input resolution: 256 × 256.
+- Feature dimension: 1,536.
+- Patch grid: 32 × 32.
+- Raw patch features: 358,400.
+- Memory bank size: 5,000.
+- Effective coreset ratio: approximately 1.395%.
+- Euclidean 1-nearest-neighbor scoring.
+- Maximum patch distance as image anomaly score.
+- Threshold calibrated from the 95th percentile of normal validation scores.
+
+Reported threshold:
+
+`2.367706`
+
+Reported results:
+
+| Metric | Reported result |
+|---|---:|
+| AUROC | 0.997338 |
+| Average Precision | 0.999701 |
+| Accuracy | 0.981609 |
+| Balanced Accuracy | 0.939979 |
+| FPR | 0.112360 |
+| FNR | 0.007682 |
+| F1 | 0.989783 |
+
+Reported confusion matrix:
+
+- TN = 79.
+- FP = 10.
+- FN = 6.
+- TP = 775.
+
+### AUDIT002 — Independent Baseline Verification
+
+Previous findings reportedly include:
+
+- No detected exact-duplicate leakage in the original collection.
+- 772 perceptual near-duplicate candidate pairs.
+- 310 near-duplicate candidate pairs crossing dataset splits.
+- 148 candidate pairs crossing training and testing.
+- 15 strong repeated-capture candidate pairs crossing training and testing.
+- Reproduction of the original checkpoint inference.
+- Fresh memory bank construction reportedly identical bitwise.
+- Corrected shared-scale anomaly heatmaps.
+- Checkpoint provenance verification.
+- Classification of the existing implementation as Simplified PatchCore.
+
+### EXP002 — Photometric Bias Investigation
+
+Reported mean image intensities:
+
+- Normal: 148.9534.
+- Defective: 138.5565.
+- Cohen's d: approximately 1.1856.
+
+Reported darkness-only diagnostic AUROC:
+
+`0.81925`
+
+Reported observations:
+
+- Brightness and contrast differ between classes.
+- Photometric-only methods perform substantially worse than PatchCore.
+- Contrast and foreground intensity correlate with PatchCore scores within individual classes.
+- The pooled brightness correlation may differ in direction from class-specific correlations.
+
+### EXP003 — Controlled Illumination Shift
+
+Reported experiment:
+
+- Fixed model.
+- Fixed memory bank.
+- Fixed threshold.
+- Same 870 test images.
+- 15 unique photometric conditions.
+- 13,050 image-condition inference observations.
+
+Selected reported results:
+
+| Condition | AUROC | FPR | FNR |
+|---|---:|---:|---:|
+| Original | 0.99734 | 11.24% | 0.77% |
+| Brightness 0.60 | 0.99623 | 43.82% | 0.26% |
+| Brightness 0.75 | 0.99737 | 19.10% | 0.51% |
+| Brightness 0.90 | 0.99735 | 8.99% | 0.64% |
+| Brightness 1.10 | 0.87357 | 49.44% | 0.64% |
+| Brightness 1.25 | 0.49320 | 100.00% | 0.00% |
+| Brightness 1.40 | 0.42535 | 100.00% | 0.00% |
+| Gamma 0.70 | 0.99551 | 8.99% | 0.90% |
+| Gamma 0.85 | 0.99705 | 6.74% | 0.77% |
+| Gamma 1.15 | 0.99741 | 11.24% | 0.64% |
+| Gamma 1.40 | 0.99669 | 17.98% | 0.38% |
+| Contrast 0.70 | 0.99832 | 10.11% | 0.51% |
+| Contrast 0.85 | 0.99842 | 3.37% | 0.77% |
+| Contrast 1.15 | 0.95098 | 80.90% | 0.13% |
+| Contrast 1.30 | 0.86799 | 100.00% | 0.00% |
+
+Previous agents interpreted these results as evidence of two possible failure regimes:
+
+1. Anomaly-score drift with preserved ranking performance.
+2. Discrimination collapse associated with severe photometric transformations and clipping.
+
+These interpretations must be challenged and independently evaluated.
+
+Do not treat them as proven mechanisms.
+
+---
+
+# PART I — UNDERSTAND THE RESEARCH BEFORE REVIEWING IT
+
+## 6. Research Reconstruction
+
+Read the complete research project rather than relying only on README files or final reports.
+
+Inspect:
+
+- Original dataset documentation.
+- Dataset download scripts.
+- Raw dataset.
+- Dataset manifests.
+- Split-generation scripts.
+- Model implementation.
+- Experiment runners.
+- Configuration files.
+- Checkpoints.
+- Evaluation utilities.
+- Per-image prediction files.
+- Statistical analysis scripts.
+- Raw anomaly maps.
+- Generated plots.
+- Visual panels.
+- Literature register.
+- Research decision logs.
+- Historical execution logs.
+- Previous audit reports.
+
+Pay particular attention to:
+
+```text
+src/
+scripts/
+configs/
+tests/
+references/
+docs/
+data/manifests/
+data/splits/
+outputs/data_audit/
+outputs/audit002/
+experiments/001_patchcore_baseline/
+experiments/002_baseline_reproduction/
+experiments/003_photometric_bias_analysis/
+experiments/004_illumination_shift_stress_test/
+```
+
+Relevant scripts may include:
+
+- `patchcore.py`
+- `dataset.py`
+- `metrics.py`
+- `create_splits.py`
+- `run_baseline_experiment.py`
+- `audit002_part1_preserve_and_dataset.py`
+- `audit002_part2_near_duplicates.py`
+- `audit002_part3_reproduction.py`
+- `run_exp002_photometric_bias.py`
+- `smoke_test_exp003.py`
+- `run_exp003_illumination_shift.py`
+- `provenance.py`
+
+Discover actual filenames and paths instead of assuming that every expected artifact exists.
+
+Reconstruct the full research workflow from the actual implementation.
+
+Create a diagram showing the real sequence from raw images to the final scientific conclusions.
+
+Identify where each major methodological decision originated and whether it was:
+
+- Explicitly justified.
+- An engineering convenience.
+- A resource constraint.
+- A literature-based decision.
+- A decision made after observing test results.
+- An undocumented assumption.
+
+---
+
+## 7. Evaluate the Original Research Question
+
+Before examining individual code defects, answer the following questions:
+
+1. What problem is the researcher actually investigating?
+2. Is that problem scientifically meaningful?
+3. Is the selected dataset appropriate for that problem?
+4. Does the experimental protocol answer the intended research question?
+5. Has the research question changed after observing experimental results?
+6. Does the research confuse anomaly detection robustness with threshold calibration?
+7. Does it confuse real illumination changes with synthetic photometric perturbations?
+8. Are the proposed conclusions broader than the evidence?
+9. Is the research unnecessarily complicated for S1?
+10. Could a simpler interpretation explain the existing results?
+
+Do not force the research into its currently proposed narrative.
+
+If the existing research is actually better suited to a different question, identify that possibility and explain why.
+
+Do not automatically suggest a new research topic.
+
+---
+
+# PART II — DEEP TECHNICAL REVIEW
+
+## 8. Dataset Suitability and Scientific Validity
+
+Review the actual characteristics of the original dataset.
+
+Investigate:
+
+- Dataset provenance.
+- Number of images versus number of unique physical components.
+- Acquisition conditions.
+- Camera positioning.
+- Background characteristics.
+- Component orientation.
+- Label reliability.
+- Possible differences in manufacturing batches.
+- Potential differences in image acquisition between classes.
+- Whether defects are genuinely visible.
+- Whether some anomalies are ambiguous without domain expertise.
+- Whether normal images exhibit substantial acceptable manufacturing variation.
+- Whether the dataset is representative of realistic industrial inspection.
+
+Examine representative images directly.
+
+Do not infer defect categories solely from filenames or generic casting-defect descriptions.
+
+Challenge whether the original 512 × 512 collection is genuinely unaugmented and whether the relationship between both dataset collections has been sufficiently established.
+
+Review the decision to exclude the augmented collection.
+
+Assess whether using all defective images exclusively for testing is scientifically defensible.
+
+Assess the implications of the imbalance between 89 normal and 781 defective test images.
+
+Determine whether the dataset is sufficient for:
+
+- Evaluating normal-only anomaly detection.
+- Studying image-level discrimination.
+- Studying operational threshold stability.
+- Studying synthetic photometric robustness.
+- Studying real-world domain generalization.
+- Evaluating defect localization.
+
+Distinguish clearly between objectives that the dataset supports and those that it cannot establish.
+
+---
+
+## 9. Data Leakage and Hidden Dependence
+
+Do not stop at confirming that train, validation, and test filenames differ.
+
+Review:
+
+- Exact file duplicates.
+- Exact decoded-pixel duplicates.
+- Near-duplicate detection methods.
+- Similar component geometry.
+- Repeated physical component captures.
+- Rotated or transformed copies.
+- Potential relationships between filenames.
+- Possible acquisition sequences or batches.
+- Cross-split dependency.
+- Cross-label similarity.
+- Accidental use of augmented samples.
+- Data-derived preprocessing parameters.
+
+Review the 772 candidate pairs and the classification rules used in AUDIT002.
+
+Investigate whether the criteria used to identify repeated captures are justified.
+
+Challenge whether high SSIM, low MAE, or high embedding similarity is sufficient to identify the same physical component.
+
+Evaluate whether candidate pairs missed by the pHash threshold could still represent repeated captures.
+
+Consider transitive relationships between pairs.
+
+For example, if image A resembles B and B resembles C, investigate whether the review incorrectly treats these relationships as isolated pairs.
+
+Where possible, perform sensitivity calculations using existing predictions.
+
+Do not modify the original split.
+
+Do not describe a sensitivity calculation on the already inspected test set as independent validation.
+
+Explicitly assess whether possible repeated-component dependence could materially inflate baseline performance or reduce estimated uncertainty.
+
+---
+
+## 10. Full PatchCore Implementation Review
+
+Review the complete existing model implementation line by line.
+
+Compare the implementation with:
+
+Roth et al., Towards Total Recall in Industrial Anomaly Detection, CVPR 2022.
+
+Official paper:
+
+https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html
+
+Official implementation:
+
+https://github.com/amazon-science/patchcore-inspection
+
+Investigate the following components.
+
+### A. Backbone
+
+- Correct pretrained weights.
+- Correct backbone architecture.
+- Evaluation mode.
+- Frozen parameters.
+- Batch normalization behavior.
+- Forward hook correctness.
+- Feature extraction consistency.
+- CPU versus GPU differences.
+- Potential hidden state changes during inference.
+
+### B. Input preprocessing
+
+- JPEG decoding.
+- RGB versus grayscale handling.
+- Channel replication.
+- Tensor conversion.
+- Numerical intensity range.
+- Resize interpolation.
+- Antialiasing.
+- ImageNet normalization.
+- Spatial distortion.
+- Potential information loss.
+
+Specifically investigate whether using ImageNet normalization on replicated grayscale images has consequences relevant to photometric robustness.
+
+### C. Patch feature construction
+
+- Feature-layer dimensions.
+- Spatial alignment.
+- Interpolation.
+- Pooling.
+- Padding.
+- Local patch aggregation.
+- Concatenation order.
+- Tensor reshaping.
+- Correct correspondence between feature vectors and image coordinates.
+
+### D. Coreset algorithm
+
+- Greedy minimax implementation.
+- Random projection.
+- Initialization.
+- Random seed.
+- Distance update correctness.
+- Possible duplicate selection.
+- Numerical stability.
+- Effective sampling ratio.
+- Capacity override behavior.
+- Representativeness of the resulting memory bank.
+
+Do not assume that reproducibility guarantees algorithmic correctness.
+
+An incorrect algorithm can be reproduced perfectly.
+
+### E. Nearest-neighbor distance
+
+- Euclidean versus squared Euclidean distance.
+- Correct distance computation.
+- Numerical cancellation.
+- Nonnegative distance handling.
+- Chunked computation.
+- Reduction axes.
+- Nearest-neighbor indexing.
+- Correct use of the memory bank.
+- Precision and dtype effects.
+
+### F. Image-level scoring
+
+- Maximum patch-distance scoring.
+- Relationship to original PatchCore.
+- Density-based reweighting.
+- Outlier sensitivity.
+- Sensitivity to isolated anomalous patches.
+- Potential effects of maximum aggregation on photometric transformations.
+
+### G. Anomaly maps
+
+- Patch-to-image spatial mapping.
+- Interpolation.
+- Gaussian smoothing.
+- Boundary behavior.
+- Map normalization.
+- Color-scale correctness.
+- Consistency between image score and displayed heatmap.
+
+Determine whether the implementation deserves to be called:
+
+- Original PatchCore.
+- A faithful PatchCore reproduction.
+- Simplified PatchCore.
+- A PatchCore-inspired feature-memory anomaly detector.
+
+Provide a technically justified conclusion.
+
+Explain whether implementation differences are merely engineering variations or whether they could materially influence the central research findings.
+
+Do not replace the existing implementation during this review.
+
+---
+
+## 11. Reproducibility Versus Correctness
+
+Review AUDIT002 critically.
+
+The previous agent reports that a freshly reconstructed memory bank is identical to the original memory bank.
+
+Determine exactly what this demonstrates.
+
+Distinguish:
+
+- File integrity.
+- Deterministic execution.
+- Numerical reproducibility.
+- Algorithmic correctness.
+- Methodological validity.
+- Scientific generalizability.
+
+Investigate whether:
+
+- The reproduction reused hidden intermediate artifacts.
+- The same implementation bug could occur in both executions.
+- The backbone weights were verified.
+- The original checkpoint contains sufficient metadata.
+- The same images were actually used.
+- The training split hash is meaningful.
+- The provenance mechanism verifies all important dependencies.
+- The reported bitwise comparison was performed correctly.
+
+Verify the actual reproduction artifacts.
+
+Do not treat matching hashes alone as proof that the experiment is scientifically valid.
+
+---
+
+## 12. Threshold Calibration Review
+
+Investigate the statistical and operational justification for using the 95th percentile of 80 normal validation scores.
+
+Answer:
+
+1. Why was the 95th percentile selected?
+2. Was it specified before test evaluation?
+3. Is the implementation mathematically correct?
+4. Which percentile interpolation method is used?
+5. Is the prediction rule consistent across scripts?
+6. How sensitive is the threshold estimate to a small validation sample?
+7. What uncertainty exists in the estimated upper tail?
+8. Why does validation FPR differ from test FPR?
+9. Could the observed baseline FPR be explained partly by ordinary sampling variation?
+10. Is the threshold suitable for making industrial claims?
+
+Use existing normal validation scores to quantify threshold uncertainty where appropriate.
+
+You may perform bootstrap or order-statistic calculations without training a new model.
+
+Do not select a new operational threshold based on test performance.
+
+Clearly distinguish descriptive threshold sensitivity analysis from threshold optimization.
+
+---
+
+# PART III — STATISTICAL AND EXPERIMENTAL REVIEW
+
+## 13. Independent Metric Verification
+
+Recompute the reported metrics from individual prediction files.
+
+Do not merely import and reuse the original evaluation functions.
+
+Use an independent implementation or trusted statistical libraries.
+
+Verify:
+
+- Sample counts.
+- Ground-truth labels.
+- Class mapping.
+- Image identifiers.
+- Duplicate rows.
+- Missing predictions.
+- Nonfinite scores.
+- Threshold consistency.
+- Confusion matrices.
+- AUROC.
+- Average precision.
+- Accuracy.
+- Balanced accuracy.
+- Precision.
+- Recall.
+- Specificity.
+- F1.
+- FPR.
+- FNR.
+- Prediction flip rates.
+
+For EXP003, verify the full Cartesian relationship between image IDs and transformation conditions.
+
+Check whether all 870 images occur exactly once per intended condition.
+
+Verify whether the 15-condition count is correct after consolidating identity transformations.
+
+Recompute all reported metric differences.
+
+Investigate inconsistencies involving:
+
+- Decimal fractions versus percentages.
+- Percentage changes versus percentage-point changes.
+- Class-specific denominators.
+- Positive-class conventions.
+- Rounded threshold values.
+- Rounded anomaly scores.
+
+Report any discrepancy, even if it is small.
+
+Explain its scientific importance rather than simply listing numerical differences.
+
+---
+
+## 14. Statistical Interpretation of EXP001
+
+Critically assess whether AUROC 99.73% should be regarded as convincing evidence of strong anomaly detection.
+
+Investigate:
+
+- Class imbalance.
+- Sample independence.
+- Test set composition.
+- Potential acquisition bias.
+- Confidence intervals.
+- Operational error trade-offs.
+- Uncertainty associated with only 89 normal test images.
+- The high proportion of defective samples.
+- The dependence of precision and average precision on class prevalence.
+
+Explain why high AUROC and high F1 do not automatically imply industrial deployment readiness.
+
+Where justified, use existing predictions to calculate how precision or expected rejection rates would vary under hypothetical industrial defect prevalence.
+
+Such calculations must be explicitly labeled as hypothetical prevalence-adjusted estimates.
+
+Do not confuse them with measured factory performance.
+
+---
+
+## 15. Review of EXP002 — Photometric Bias
+
+Independently examine the photometric analysis.
+
+Verify:
+
+- Mean intensity calculation.
+- Standard deviation calculation.
+- Grayscale conversion.
+- Histogram calculations.
+- Dark and bright pixel proportions.
+- Dynamic range.
+- Foreground extraction.
+- Entropy.
+- Effect sizes.
+- Correlation calculations.
+- Statistical tests.
+- Confidence intervals.
+- Multiple-comparison correction.
+
+Specifically challenge the terminology "photometric bias".
+
+A statistical association between brightness and defect labels does not automatically establish acquisition bias.
+
+Investigate alternative explanations:
+
+- Physical defects may naturally alter reflected intensity.
+- Defective surfaces may contain darker cavities.
+- Material or manufacturing differences.
+- Different object positioning.
+- Background differences.
+- Different foreground proportions.
+- Different component batches.
+- Different acquisition conditions.
+
+Determine whether current evidence supports:
+
+1. A verified photometric difference.
+2. A possible confounding factor.
+3. A demonstrated dataset acquisition bias.
+4. A demonstrated shortcut-learning mechanism.
+
+These are not equivalent claims.
+
+Review the foreground mask implementation carefully.
+
+If foreground extraction depends on a fixed intensity threshold, investigate whether darker images automatically receive different foreground masks.
+
+Determine whether this could introduce selection bias into foreground-only intensity comparisons.
+
+---
+
+## 16. Review of Photometric Diagnostic Baselines
+
+Review the darkness-only, brightness Z-score, contrast Z-score, and Mahalanobis diagnostic methods.
+
+Evaluate:
+
+- Whether each method was fitted using normal training images.
+- Whether threshold calibration used normal validation images only.
+- Whether feature directions were selected after observing test labels.
+- Whether covariance regularization is appropriate.
+- Whether preprocessing is consistent.
+- Whether the comparisons with PatchCore are scientifically fair.
+
+Challenge the interpretation of the reported darkness-only AUROC of approximately 0.81925.
+
+Determine what it establishes and what it does not establish.
+
+A simple statistic may distinguish two classes without demonstrating that a deep anomaly detector relies on that statistic.
+
+Assess whether the diagnostic methods reveal meaningful information about the dataset or merely reflect visible defect characteristics.
+
+---
+
+## 17. Review of Correlation Analysis
+
+Inspect all class-specific and pooled correlation results.
+
+Investigate:
+
+- Pearson versus Spearman correlation.
+- Linear versus nonlinear relationships.
+- Outlier sensitivity.
+- Unequal class sizes.
+- Multiple testing.
+- Confidence interval construction.
+- Potential repeated-image dependence.
+- Correlations caused by class membership.
+
+The previous report describes a possible Simpson's paradox.
+
+Verify whether this terminology is appropriate.
+
+Do not assume that a pooled negative correlation and one positive class-specific correlation are automatically sufficient to establish Simpson's paradox.
+
+Inspect the relationship for both classes and evaluate possible explanations.
+
+Determine whether contrast, brightness, or another image characteristic is more consistently associated with anomaly scores.
+
+Identify associations that were not sufficiently discussed in the existing reports.
+
+Avoid causal claims based solely on observational correlations.
+
+---
+
+# PART IV — DEEP REVIEW OF EXP003
+
+## 18. Photometric Transformation Implementation
+
+Review the exact source code used to implement brightness, gamma, and contrast transformations.
+
+Reported mathematical definitions:
+
+Multiplicative brightness:
+
+`I' = clip(alpha * I, 0, 1)`
+
+Gamma:
+
+`I' = I ** gamma`
+
+Contrast:
+
+`I' = clip(mu + beta * (I - mu), 0, 1)`
+
+Verify that the actual code matches these definitions.
+
+Check:
+
+- Transformation order.
+- Integer-to-float conversion.
+- Intensity scaling.
+- Floating-point precision.
+- Quantization.
+- Rounding versus truncation.
+- RGB handling.
+- Clipping order.
+- Resize order.
+- ImageNet normalization order.
+- Whether transformations are applied to the intended source images.
+- Whether transformations accidentally affect already normalized tensors.
+- Whether images are transformed independently for each condition.
+- Whether transformations are unintentionally cumulative.
+
+Use small synthetic arrays and isolated test fixtures to verify transformation correctness.
+
+Verify identity transformations through actual model input tensors where practical.
+
+An identity condition matching aggregate AUROC is not sufficient proof of exact preprocessing equivalence.
+
+---
+
+## 19. Clipping and Saturation Analysis
+
+Review the claim that discrimination collapse is associated with highlight and contrast clipping.
+
+Investigate:
+
+- How clipping is defined.
+- Whether clipping is measured before or after quantization.
+- Whether original saturated pixels are distinguished from newly saturated pixels.
+- Whether high and low clipping are correctly separated.
+- Whether clipping is measured consistently for both classes.
+- Whether image-wide clipping obscures foreground-specific behavior.
+- Whether clipping primarily affects background, component surfaces, or both.
+- Whether severity is confounded with changes in contrast and brightness.
+
+Inspect existing transformed images and image-quality statistics.
+
+Investigate whether the evidence establishes:
+
+- Correlation between clipping and performance degradation.
+- A plausible clipping-related mechanism.
+- A demonstrated causal role for clipping.
+
+The current experiment may not separate clipping from other simultaneous photometric changes.
+
+If the mechanism is not identifiable from existing results, state that explicitly.
+
+Identify what specific control would be necessary to distinguish competing explanations, but do not run a new full-scale experiment.
+
+---
+
+## 20. Scientific Meaning of Synthetic Illumination Shift
+
+Evaluate whether the term "illumination shift" is appropriate.
+
+Distinguish:
+
+- Physical scene illumination.
+- Camera exposure.
+- Sensor response.
+- Gamma or tone mapping.
+- Digital intensity scaling.
+- Global contrast transformation.
+- Saturation.
+- Local shadows.
+- Specular reflections.
+- Real acquisition-domain shift.
+
+The source images are already processed JPEG files rather than verified linear-light RAW sensor measurements.
+
+Investigate the implications of performing multiplicative operations on encoded grayscale intensities.
+
+Do not automatically interpret multiplying JPEG pixel values by 1.4 as increasing physical illumination by 40%.
+
+Assess which conclusions remain valid when the experiment is described more conservatively as controlled synthetic photometric perturbation.
+
+Determine whether this distinction materially affects the suitability of the proposed thesis title.
+
+---
+
+## 21. Fairness and Comparability of Transformation Families
+
+The existing results compare multiplicative brightness, gamma, and contrast conditions.
+
+Investigate whether the chosen parameter ranges are meaningfully comparable.
+
+For example:
+
+- Does brightness 1.40 produce a similar perceptual change to gamma 0.70?
+- Are brightness and gamma conditions matched in resulting mean intensity?
+- Are contrast conditions comparable in magnitude to brightness conditions?
+- Are transformations matched by clipping fraction, contrast change, or image similarity?
+- Does a stronger deterioration under one family simply reflect a more destructive transformation?
+
+Do not conclude that one transformation family is intrinsically more harmful solely because its tested parameters caused greater degradation.
+
+Using existing image-quality statistics, assess whether any meaningful matched or approximately comparable conditions already exist.
+
+Clearly state the limitations of any retrospective matching.
+
+---
+
+## 22. Review of the Two-Failure-Regime Interpretation
+
+Previous reports distinguish:
+
+### Regime A
+
+AUROC remains high while fixed-threshold FPR increases.
+
+### Regime B
+
+AUROC decreases substantially while fixed-threshold FPR increases.
+
+Critically evaluate whether this interpretation is scientifically justified.
+
+Investigate:
+
+- Class-specific score shifts.
+- Distribution overlap.
+- Changes in score variance.
+- Changes in score tails.
+- Ranking inversions.
+- Changes in normal versus defective score separation.
+- Prediction transitions.
+- Threshold crossing.
+- Sensitivity to outlier images.
+- The relationship between maximum patch score and distribution shifts.
+
+Determine whether these two regimes are:
+
+- Useful descriptive categories.
+- Statistically distinct behaviors.
+- Evidence of two different underlying mechanisms.
+- An oversimplification of a continuous response.
+
+Do not treat different metric patterns as proof of different causal mechanisms.
+
+Determine whether there is a more precise or scientifically useful interpretation of the existing results.
+
+---
+
+## 23. Class-Asymmetric Robustness
+
+Investigate why normal image scores appear to increase more strongly than defective image scores under some transformations.
+
+Possible explanations include:
+
+- Different original brightness distributions.
+- Different saturation levels.
+- Different contrast distributions.
+- Differences in the magnitude of original anomaly scores.
+- Ceiling or floor effects.
+- Maximum-score aggregation.
+- Memory bank construction from normal images.
+- Geometry or background effects.
+- A mixture of multiple mechanisms.
+
+Use existing predictions, raw anomaly maps, and photometric statistics to assess which explanations have evidence.
+
+Where possible, analyze individual-image responses rather than only aggregate class means.
+
+Do not assert a causal explanation unless it can actually be distinguished from alternatives.
+
+---
+
+## 24. Statistical Validity of EXP003
+
+Review all statistical methods used for the paired experiment.
+
+Investigate:
+
+- Whether paired observations are aligned by image ID.
+- Whether bootstrap resampling preserves pairing.
+- Whether class-stratified resampling is correctly implemented.
+- Whether repeated component captures could invalidate image-level independence assumptions.
+- Whether Wilcoxon signed-rank assumptions are appropriate.
+- Whether zero differences and ties are handled correctly.
+- Whether McNemar tests use the correct discordant counts.
+- Whether Holm correction is applied to the intended comparison families.
+- Whether confidence intervals correspond to the reported statistic.
+- Whether p-values are interpreted appropriately.
+- Whether uncertainty is conditional on one fixed trained model.
+
+Important:
+
+13,050 inference observations do not represent 13,050 independent physical samples.
+
+The experiment contains repeated observations of 870 source images.
+
+Determine whether any existing report confuses these quantities.
+
+Assess whether the statistical analysis establishes practical importance in addition to statistical significance.
+
+---
+
+# PART V — SCIENTIFIC INSIGHT DISCOVERY
+
+## 25. Discover Insights Beyond the Existing Reports
+
+This section is mandatory.
+
+Do not restrict your review to verifying whether previous claims are correct.
+
+Analyze the existing evidence from a fresh perspective.
+
+Search for scientifically meaningful patterns that the original research agents may not have recognized.
+
+Potential investigation areas include, but are not limited to:
+
+- Whether particular normal images repeatedly become false positives across different transformations.
+- Whether false positives arise from a small vulnerable subgroup of normal images.
+- Whether the baseline false-positive images are also the most photometrically sensitive.
+- Whether some defective images remain unusually stable across every condition.
+- Whether image sensitivity depends on baseline anomaly score.
+- Whether images near the threshold are the most vulnerable.
+- Whether severe score drift occurs even among images far from the threshold.
+- Whether changes in normal-score variance matter more than changes in its mean.
+- Whether different transformation families cause similar individual-image response patterns.
+- Whether brightness and contrast changes expose different vulnerabilities.
+- Whether original photometric properties predict the magnitude of subsequent score drift.
+- Whether clipping disproportionately affects initially brighter normal images.
+- Whether class discrimination collapse is driven primarily by the normal distribution moving upward.
+- Whether defective scores also contain meaningful instability that is hidden by very low FNR.
+- Whether anomaly maps shift spatially despite stable image-level scores.
+- Whether a small number of extreme patches dominates image-level decisions.
+- Whether the strongest existing results are actually about calibration rather than feature invariance.
+- Whether the available data supports an alternative research interpretation.
+
+These are investigation suggestions, not conclusions you are expected to confirm.
+
+You are encouraged to identify better questions of your own.
+
+Use existing artifacts and secondary analyses wherever possible.
+
+For every newly identified insight, provide:
+
+1. Observation.
+2. Exact supporting evidence.
+3. Analytical procedure.
+4. Why the observation matters.
+5. Potential alternative explanations.
+6. Confidence level.
+7. Whether it is descriptive, inferential, or causal.
+8. Limitations.
+9. Relevance to the undergraduate thesis.
+
+If no meaningful additional insight is found, report that honestly.
+
+Do not manufacture insights to satisfy a deliverable count.
+
+---
+
+## 26. Challenge the Central Research Narrative
+
+Construct the strongest alternative explanations for our major findings.
+
+For example:
+
+- The high original AUROC may partly reflect dataset-specific regularities.
+- The observed robustness problem may be implementation-specific rather than characteristic of PatchCore generally.
+- The extreme brightness conditions may primarily test irreversible image degradation.
+- Fixed-threshold failures may reveal calibration limitations without indicating weak feature discrimination.
+- Apparent photometric bias may arise from legitimate defect characteristics.
+- A repeated-capture issue may affect the normal reference distribution.
+- The selected test set may not be representative of actual industrial quality inspection.
+- Differences between transformation families may result from unequal perturbation severity.
+
+For each competing explanation:
+
+- Explain whether it is plausible.
+- Identify supporting evidence.
+- Identify contradictory evidence.
+- State whether the existing experiments can distinguish it from the current interpretation.
+
+Perform an intellectual stress test of the research.
+
+Do not simply rewrite the previous conclusions using different wording.
+
+---
+
+# PART VI — LITERATURE AND RESEARCH CONTRIBUTION REVIEW
+
+## 27. Independently Review Relevant Literature
+
+Verify the existing literature rather than trusting previous summaries.
+
+Required primary references:
+
+### Original PatchCore
+
+Roth et al., CVPR 2022.
+
+https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html
+
+https://github.com/amazon-science/patchcore-inspection
+
+### Previous casting anomaly robustness research
+
+Hierarchical Image Transformation and Multi-Level Features for Anomaly Defect Detection.
+
+Sensors, 2023.
+
+https://www.mdpi.com/1424-8220/23/2/988
+
+### Previous PatchCore casting study
+
+Pixel-level Anomaly Detection System for Casting Process Using an Unsupervised Deep Learning Model.
+
+2025.
+
+https://www.jkiie.org/_common/do.php?a=full&aidx=46060&b=21&bidx=4170
+
+Associated dataset:
+
+https://github.com/orail-inha/Casting-impeller-dataset
+
+### Generative casting anomaly detection
+
+Dual-Encoder Generative Anomaly Detection for Casting Surface Defect Detection.
+
+https://link.springer.com/article/10.1007/s40684-026-00871-z
+
+### Public casting anomaly detection code
+
+https://github.com/YoNG-Zaii/Casting-Products-Defects-Detection
+
+Verify that all references exist and that their bibliographic information is accurate.
+
+Investigate their actual:
+
+- Dataset usage.
+- Training protocol.
+- Model configuration.
+- Anomaly scoring.
+- Data splits.
+- Threshold methodology.
+- Evaluation metrics.
+- Robustness experiments.
+- Reported limitations.
+
+Pay particular attention to whether the 2023 paper already investigates brightness and contrast transformations on casting images.
+
+Previous research documentation may contain inconsistent descriptions of this paper.
+
+Resolve those inconsistencies from the primary source.
+
+Verify whether previous work has already investigated:
+
+- PatchCore under illumination perturbation.
+- Casting anomaly detection under photometric changes.
+- Threshold stability under domain shift.
+- Class-asymmetric anomaly score changes.
+- Saturation-induced anomaly detection failure.
+- Calibration robustness in industrial inspection.
+
+Do not restrict the literature review to papers using this exact dataset.
+
+Investigate the broader research area because a contribution is not automatically novel simply because it has not been applied to one particular dataset.
+
+Do not fabricate references.
+
+Record search terms, databases, access dates, and limitations.
+
+---
+
+## 28. Evaluate the Actual Research Gap
+
+Review the current proposed research gap independently.
+
+Distinguish:
+
+- A new dataset application.
+- A reproduction study.
+- A comparative experimental study.
+- A robustness characterization study.
+- An analysis of failure modes.
+- A methodological contribution.
+- An algorithmic contribution.
+
+Determine which category best describes the work completed so far.
+
+Answer:
+
+1. Is there a defensible research gap?
+2. Is the identified gap already addressed in prior literature?
+3. Is the work mainly reproducing established observations?
+4. Does the current research offer dataset-specific empirical evidence?
+5. Is the proposed two-regime characterization genuinely informative?
+6. Does the existing evidence justify claiming a new insight?
+7. Is an algorithmic contribution necessary for this undergraduate thesis?
+8. Could the existing analytical study constitute a meaningful contribution if properly validated?
+
+Do not assume that a bachelor thesis must invent a new deep learning architecture.
+
+Equally, do not assume that every experimental comparison is automatically a sufficient research contribution.
+
+Evaluate the work according to realistic undergraduate academic standards, not merely top-tier conference publication standards.
+
+---
+
+# PART VII — CRITICAL REVIEW OF RESEARCH DOCUMENTATION
+
+## 29. Claim-by-Claim Verification
+
+Inspect the research documentation and identify unsupported, exaggerated, misleading, or inconsistent statements.
+
+Pay special attention to phrases such as:
+
+- "100% free from data leakage."
+- "Scientifically flawless."
+- "Proves the cause of false positives."
+- "Proves the existence of photometric bias."
+- "Proves the clipping mechanism."
+- "Validated defect localization."
+- "Physical illumination shift."
+- "Industrial deployment readiness."
+- "Original PatchCore reproduction."
+- "Independent validation."
+- "Novel research contribution."
+
+For each questionable claim, provide:
+
+- Original statement.
+- File path and line number.
+- Supporting evidence, if any.
+- Missing evidence.
+- Severity.
+- Scientific implication.
+- Suggested corrected wording.
+
+Review both early and later documentation because later corrections may not have been propagated to all reports.
+
+Do not modify the original documents.
+
+---
+
+## 30. Theory and Implementation Consistency
+
+Compare the theoretical documentation with the actual implemented pipeline.
+
+Investigate whether the equations and descriptions accurately represent:
+
+- Feature extraction.
+- Patch aggregation.
+- Coreset selection.
+- Euclidean nearest-neighbor scoring.
+- Image-level scoring.
+- Anomaly-map generation.
+- Validation percentile calibration.
+- AUROC.
+- Average precision.
+- Photometric transformations.
+- Correlation analysis.
+- Statistical testing.
+
+Identify any mathematical statements that describe the original PatchCore algorithm but not our actual simplified implementation.
+
+Assess whether a student reading the current theoretical documentation would develop a correct understanding of the system.
+
+Identify missing theoretical foundations that are necessary to understand the existing results.
+
+Do not introduce unnecessary advanced mathematics unrelated to the current research question.
+
+---
+
+# PART VIII — UNDERGRADUATE THESIS READINESS
+
+## 31. Evaluate Research Readiness
+
+Assess the completed work from the perspective of an undergraduate thesis supervisor or examiner.
+
+Evaluate:
+
+- Clarity of research problem.
+- Suitability of dataset.
+- Technical implementation.
+- Theoretical understanding.
+- Experimental design.
+- Statistical rigor.
+- Reproducibility.
+- Interpretation.
+- Literature positioning.
+- Research contribution.
+- Scope feasibility.
+- Documentation quality.
+- Ability to defend the work orally.
+
+Distinguish three separate questions:
+
+1. Is the work ready to be presented as preliminary research progress?
+2. Is the work ready to support a formal thesis proposal?
+3. Is the work sufficient to support final thesis conclusions?
+
+Do not conflate these readiness levels.
+
+Provide a justified assessment.
+
+---
+
+## 32. Simulated Thesis Defense
+
+Act as a skeptical academic examiner.
+
+Generate at least 20 substantive questions that could reasonably be asked during a thesis supervision meeting or defense.
+
+Include questions such as:
+
+- Why did you choose this dataset?
+- Why did you choose PatchCore?
+- Why does the implementation differ from original PatchCore?
+- Why are there only 89 normal test images?
+- Why was the 95th percentile selected?
+- Why does AUROC remain high when FPR increases?
+- Why does brightness 1.40 destroy AUROC?
+- Are you measuring illumination robustness or image corruption robustness?
+- Does your experiment demonstrate real industrial domain shift?
+- How do you know the detector is identifying physical defects?
+- How do you know the dataset does not contain repeated components?
+- Why is brightness-only AUROC already relatively high?
+- Does that prove shortcut learning?
+- What is the actual novelty of the work?
+- What can be claimed without pixel-level defect annotations?
+- Are your conclusions specific to this simplified implementation?
+- Why are the 15 conditions scientifically appropriate?
+- Is the historical test set still independent?
+- What do 13,050 inference observations actually represent?
+- What are the strongest alternative explanations for your findings?
+
+Develop model answers grounded in the existing evidence.
+
+If a question cannot currently be answered, mark it as an unresolved research issue.
+
+Do not provide fabricated or overly confident defense answers.
+
+---
+
+# PART IX — FINDINGS CLASSIFICATION AND PRIORITIZATION
+
+## 33. Classify Every Major Finding
+
+Use the following severity levels.
+
+### CRITICAL
+
+An issue that could invalidate a central experimental result or research conclusion.
+
+### MAJOR
+
+An issue that materially weakens the scientific evidence, methodological validity, or interpretability.
+
+### MODERATE
+
+An issue that should be addressed but does not independently invalidate the central findings.
+
+### MINOR
+
+A limited technical, documentation, or reporting issue.
+
+### INFORMATIONAL
+
+An observation relevant to understanding the research but not necessarily a defect.
+
+### POSITIVE FINDING
+
+A verified methodological strength or meaningful scientific insight.
+
+For every finding, include:
+
+- Finding ID.
+- Title.
+- Severity.
+- Evidence.
+- Source path and line number.
+- Reproduction procedure.
+- Affected experiments.
+- Scientific consequences.
+- Confidence level.
+- Recommended corrective action, if applicable.
+- Whether action is necessary before the next professor meeting.
+- Whether action is necessary before final thesis submission.
+
+Clearly distinguish a confirmed error from a suspected issue.
+
+A methodological limitation is not automatically a software bug.
+
+A scientific uncertainty is not automatically evidence of invalid results.
+
+---
+
+## 34. Independent Reviewer Verdict
+
+For each major research claim, assign one of:
+
+- VERIFIED.
+- SUPPORTED WITH LIMITATIONS.
+- PARTIALLY SUPPORTED.
+- NOT ESTABLISHED.
+- CONTRADICTED.
+- UNABLE TO VERIFY.
+
+Review at minimum the following claims:
+
+1. The dataset is suitable for undergraduate industrial visual anomaly detection research.
+2. The current training protocol is normal-only.
+3. The original baseline achieves approximately 99.73% AUROC.
+4. The implementation faithfully reproduces original PatchCore.
+5. Exact-duplicate leakage has been ruled out.
+6. Physical-component leakage has been ruled out.
+7. Baseline execution is reproducible.
+8. Normal and defective images differ photometrically.
+9. The dataset contains acquisition-induced photometric bias.
+10. PatchCore relies on brightness as a shortcut.
+11. Synthetic darkening changes anomaly scores.
+12. Synthetic brightening can reduce discrimination performance.
+13. Fixed-threshold FPR increases under selected photometric transformations.
+14. Clipping is the primary cause of discrimination collapse.
+15. There are two distinct underlying failure mechanisms.
+16. Gamma transformations are intrinsically less harmful than multiplicative brightness.
+17. The heatmaps accurately localize physical defects.
+18. The results generalize to real industrial illumination changes.
+19. The completed research identifies a defensible research gap.
+20. The research is sufficient for an undergraduate thesis.
+
+For each verdict, explain the exact scope of the evidence.
+
+---
+
+# PART X — REQUIRED REVIEW DELIVERABLES
+
+## 35. Independent Scientific Review Report
+
+Create:
+
+`independent_review/reports/INDEPENDENT_SCIENTIFIC_REVIEW_ID.md`
+
+Write the report in Indonesian.
+
+Required structure:
+
+1. Executive summary.
+2. Reviewer independence and scope.
+3. Reconstructed research workflow.
+4. Understanding of the actual research question.
+5. Technical implementation review.
+6. Dataset validity review.
+7. Statistical and experimental review.
+8. Assessment of EXP001.
+9. Assessment of AUDIT002.
+10. Assessment of EXP002.
+11. Assessment of EXP003.
+12. Scientific interpretation review.
+13. Alternative explanations.
+14. Newly discovered scientific insights.
+15. Literature and novelty assessment.
+16. Confirmed errors.
+17. Unresolved methodological concerns.
+18. Verified research strengths.
+19. Undergraduate thesis readiness.
+20. Prioritized recommendations.
+21. Final independent reviewer verdict.
+
+Do not produce a report consisting primarily of checklist items.
+
+Provide substantive scientific discussion.
+
+---
+
+## 36. Additional Review Documents
+
+Create:
+
+### TECHNICAL_REVIEW_ID.md
+
+Detailed code and implementation findings.
+
+### METHODOLOGICAL_REVIEW_ID.md
+
+Scientific experimental-design and statistical assessment.
+
+### SCIENTIFIC_INSIGHTS_ID.md
+
+New insights discovered from existing evidence.
+
+This must not simply repeat EXP002 and EXP003 conclusions.
+
+### RESEARCH_GAP_REVIEW_ID.md
+
+Independent literature and novelty assessment.
+
+### CLAIM_VERIFICATION_MATRIX.csv
+
+Include original claims, evidence, verification status, confidence, and implications.
+
+### FINDINGS_REGISTER.csv
+
+Complete severity-classified review findings.
+
+### REVIEWER_QUESTIONS_AND_ANSWERS_ID.md
+
+Simulated thesis defense questions and evidence-based answers.
+
+### THESIS_READINESS_ASSESSMENT_ID.md
+
+Assessment of preliminary presentation, proposal, and final thesis readiness.
+
+### REVIEW_EVIDENCE_MANIFEST.json
+
+Record supporting source files, hashes, calculations, figures, and review scripts.
+
+### REVIEW_EXECUTION_LOG.md
+
+Record commands, methods, errors, limitations, and verification procedures.
+
+---
+
+## 37. Reviewer Independence Rules
+
+You must not:
+
+- Agree with previous agents merely because their work appears professional.
+- Treat existing reports as ground truth.
+- Reward the research for achieving high AUROC.
+- Search only for evidence supporting the preferred hypothesis.
+- Hide contradictory findings.
+- Invent deficiencies merely to appear critical.
+- Exaggerate methodological limitations.
+- Force a novelty claim.
+- Force a recommendation to abandon the research.
+- Start EXP004.
+- Automatically fix the original code.
+- Optimize the existing research.
+
+You are expected to exercise independent scientific judgment.
+
+When a result is correct, acknowledge that it is correct.
+
+When an interpretation is unsupported, challenge it.
+
+When evidence is incomplete, state the uncertainty.
+
+When a meaningful insight is present, explain its importance.
+
+---
+
+## 38. Final Questions You Must Answer
+
+Conclude the review by answering the following questions directly:
+
+1. What is the most serious technical weakness in the current research, if any?
+
+2. What is the most serious methodological weakness?
+
+3. Which existing result is the most scientifically convincing?
+
+4. Which existing conclusion is the least defensible?
+
+5. What meaningful insight has the original research team overlooked?
+
+6. Are the observed robustness failures genuine model behavior, possible implementation artifacts, destructive image transformations, threshold calibration problems, or some combination?
+
+7. Does the existing evidence distinguish these possibilities?
+
+8. Is the current dataset still an appropriate choice?
+
+9. Is the current simplified PatchCore implementation scientifically acceptable for this study?
+
+10. Is the proposed research gap credible?
+
+11. What can the researcher confidently claim today?
+
+12. What must the researcher avoid claiming?
+
+13. Is the work ready for discussion with the professor?
+
+14. If you were the academic supervisor, would you approve the current research direction?
+
+15. What must be corrected or clarified before any future experiment is authorized?
+
+16. What is your independent interpretation of what this research is actually about?
+
+17. If you disagree with the previous agents' central narrative, what is your alternative interpretation?
+
+18. What would be lost if the research simply continued into mitigation experiments without resolving the current uncertainties?
+
+Answer with sufficient technical and scientific reasoning.
+
+Do not provide generic advice.
+
+---
+
+## 39. Final Execution Instruction
+
+Begin by inspecting the actual research project and reconstructing the completed work.
+
+Then conduct the independent technical, methodological, statistical, and scientific review.
+
+Use reviewer-specific scripts and calculations where justified.
+
+Preserve all historical research artifacts.
+
+Do not conduct EXP004.
+
+Do not proceed to research development after completing the review.
+
+Your final deliverable must be a genuinely independent assessment of the research, not another progress report written by an agent attempting to demonstrate that its previous work was successful.
+
+Write all principal reports in Indonesian.
+
+The researcher wants to understand the real quality, meaning, weaknesses, and scientific value of the work completed so far.
+
+Be rigorous, skeptical, constructive, and evidence-driven.

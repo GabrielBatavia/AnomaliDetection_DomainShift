@@ -1,0 +1,3 @@
+graph,edges,nontrivial_components,largest_component,test_images_connected_to_train,normal_test_connected_to_train,defective_test_connected_to_train
+all_phash_candidates,772,190,19,99,64,35
+strong_candidates,63,48,4,15,15,0
