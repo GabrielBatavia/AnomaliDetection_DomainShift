@@ -1,6 +1,7 @@
 import json
 import os
 import sqlite3
+import shutil
 import threading
 import urllib.error
 import urllib.request
@@ -52,14 +53,27 @@ class Bridge:
             return json.load(response)
 
     def emit(self, session_id, event_type, payload, sync=True):
+        eid = uuid.uuid4().hex
         with sqlite3.connect(self.state, timeout=10) as conn:
             conn.execute("BEGIN IMMEDIATE")
+            self.prune_acknowledged()
+            budget = int(os.environ.get("LAB_OUTBOX_BUDGET_BYTES", 256 * 1024**2))
+            occupied = 0
+            for path in self.outbox.rglob("*"):
+                try:
+                    if path.is_file():
+                        occupied += path.stat().st_size
+                except FileNotFoundError:
+                    pass
+            if occupied >= budget or shutil.disk_usage(self.outbox).free < 128 * 1024**2:
+                raise OSError("Lab outbox capacity reached. Existing events are retained; resolve conflicts/quarantine or archive data before recording more.")
             conn.execute("INSERT OR IGNORE INTO producers VALUES (?, ?, 0)", (session_id, uuid.uuid4().hex))
             producer, sequence = conn.execute("SELECT producer_id,sequence FROM producers WHERE session_id=?", (session_id,)).fetchone()
+            event = dict(schema_version="1.0", event_id=eid, session_id=session_id, producer_id=producer, sequence=sequence, occurred_at=timestamp(), agent=self.agent, event_type=event_type, payload=payload)
+            if occupied + len(json.dumps(event, allow_nan=False).encode("utf-8")) > budget:
+                raise OSError("Event exceeds remaining outbox capacity; existing events are retained")
+            atomic_json(self.outbox / f"{producer}-{sequence:012}-{eid}.event.json", event)
             conn.execute("UPDATE producers SET sequence=sequence+1 WHERE session_id=?", (session_id,))
-        eid = uuid.uuid4().hex
-        event = dict(schema_version="1.0", event_id=eid, session_id=session_id, producer_id=producer, sequence=sequence, occurred_at=timestamp(), agent=self.agent, event_type=event_type, payload=payload)
-        atomic_json(self.outbox / f"{producer}-{sequence:012}-{eid}.event.json", event)
         if sync:
             self.sync()
         return event
@@ -70,6 +84,9 @@ class Bridge:
             try:
                 event = json.loads(path.read_text(encoding="utf-8"))
             except FileNotFoundError:
+                continue
+            except PermissionError:
+                counts["error"] = "Spool file is busy; retained for retry"
                 continue
             except (ValueError, UnicodeError) as exc:
                 self.quarantine(path, str(exc))
@@ -88,19 +105,41 @@ class Bridge:
                 counts["error"] = f"Backend unavailable ({type(exc).__name__}); events retained"
                 break
             status = result.get("status")
+            if status == "deferred":
+                counts["error"] = result.get("detail", "Storage capacity reached; events retained")
+                break
             if status in {"accepted", "duplicate", "conflict"}:
                 target = self.outbox / ("conflicts" if status == "conflict" else "acked")
                 target.mkdir(exist_ok=True)
                 try:
                     path.replace(target / path.name)
-                except FileNotFoundError:
+                except (FileNotFoundError, PermissionError):
                     pass
                 counts[status] += 1
             else:
                 self.quarantine(path, str(result))
                 counts["quarantined"] += 1
         counts["pending"] = len(list(self.outbox.glob("*.event.json")))
+        self.prune_acknowledged()
         return counts
+
+    def prune_acknowledged(self):
+        metadata = []
+        for path in (self.outbox / "acked").glob("*.event.json"):
+            try:
+                metadata.append((path, path.stat()))
+            except (FileNotFoundError, PermissionError):
+                pass
+        metadata.sort(key=lambda item: item[1].st_mtime)
+        files = [p for p, _ in metadata]
+        size = sum(s.st_size for _, s in metadata)
+        while files and (len(files) > 2000 or size > 64 * 1024**2):
+            path = files.pop(0)
+            try:
+                size -= path.stat().st_size
+                path.unlink(missing_ok=True)
+            except (FileNotFoundError, PermissionError):
+                pass
 
     def quarantine(self, path, reason):
         directory = self.outbox / "quarantine"
@@ -108,7 +147,7 @@ class Bridge:
         try:
             path.replace(directory / path.name)
             (directory / (path.name + ".error.txt")).write_text(reason, encoding="utf-8")
-        except FileNotFoundError:
+        except (FileNotFoundError, PermissionError):
             pass
 
 

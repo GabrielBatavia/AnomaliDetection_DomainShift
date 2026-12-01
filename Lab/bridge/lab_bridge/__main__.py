@@ -1,4 +1,5 @@
 import argparse
+import codecs
 import json
 import os
 from pathlib import Path
@@ -18,24 +19,60 @@ def monitor(bridge, sid, command):
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
     import psutil
     created = psutil.Process(process.pid).create_time()
+    try:
+        parent=psutil.Process(process.pid).parent()
+        parent_info={'parent_pid':parent.pid,'parent_create_time':parent.create_time()} if parent else {}
+    except (psutil.NoSuchProcess,psutil.AccessDenied):
+        parent_info={}
     rid = f"{process.pid}-{created}"
     started = time.monotonic()
     heartbeat_stop = threading.Event()
+    capture_errors = []
     def heartbeat():
         while not heartbeat_stop.wait(20):
             bridge.emit(sid, "session.heartbeat", {})
     heartbeat_thread = threading.Thread(target=heartbeat, daemon=True)
     heartbeat_thread.start()
-    bridge.emit(sid, "process.started", dict(process_record_id=rid, pid=process.pid, create_time=created, process_name=Path(command[0]).name, working_dir=os.getcwd(), sanitized_cmdline=subprocess.list2cmdline(command)))
+    bridge.emit(sid, "process.started", dict(process_record_id=rid, pid=process.pid, create_time=created, process_name=Path(command[0]).name, working_dir=os.getcwd(), sanitized_cmdline=subprocess.list2cmdline(command),**parent_info))
     def copy(stream, name, destination):
+        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        pending = ""
+        packet = ""
+        failed = False
+        def send(message):
+            nonlocal failed
+            if failed:
+                return
+            try:
+                bridge.emit(sid, "log.received", dict(process_record_id=rid, stream=name, severity="error" if name == "stderr" else "info", message=message))
+            except Exception as exc:
+                failed = True
+                capture_errors.append(f"{name}: {type(exc).__name__}: {exc}")
         while True:
             chunk = stream.read(4096)
             if not chunk:
-                break
-            message = chunk.decode("utf-8", errors="replace")
+                message = decoder.decode(b"", final=True)
+            else:
+                message = decoder.decode(chunk)
             destination.write(message)
             destination.flush()
-            bridge.emit(sid, "log.received", dict(process_record_id=rid, stream=name, severity="error" if name == "stderr" else "info", message=message))
+            pending += message
+            while "\n" in pending:
+                line, pending = pending.split("\n", 1)
+                line += "\n"
+                if packet and len(packet) + len(line) > 4000:
+                    send(packet); packet = ""
+                while len(line) > 4000:
+                    send(line[:4000]); line = line[4000:]
+                packet += line
+            if len(pending) > 4000:
+                send(packet + pending[:4000]); packet = ""; pending = pending[4000:]
+            if packet:
+                send(packet); packet = ""
+            if not chunk:
+                if pending:
+                    send(pending)
+                break
     threads = [threading.Thread(target=copy, args=(process.stdout, "stdout", sys.stdout)), threading.Thread(target=copy, args=(process.stderr, "stderr", sys.stderr))]
     for thread in threads:
         thread.start()
@@ -45,6 +82,8 @@ def monitor(bridge, sid, command):
     for thread in threads:
         thread.join()
     bridge.emit(sid, "process.exited", dict(process_record_id=rid, pid=process.pid, create_time=created, exit_code=code, duration_sec=time.monotonic() - started, status="exited"))
+    if capture_errors:
+        raise RuntimeError("Process exited with code " + str(code) + "; connected log capture incomplete: " + "; ".join(capture_errors))
     return code
 
 
