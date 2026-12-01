@@ -1,0 +1,96 @@
+{
+  "verified_at_utc": "2026-12-01T06:03:38.583570+00:00",
+  "baseline_created_at_utc": "2026-12-01T05:49:43.119836+00:00",
+  "all_protected_intact": true,
+  "root_summaries": [
+    {
+      "root": "casting_active",
+      "path": "F:\\SkripsiIndo\\casting_product_anomaly_detection",
+      "baseline_file_count": 17597,
+      "current_file_count": 17597,
+      "hashed_entries_checked": 1625,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "mvtec_docs",
+      "path": "F:\\SkripsiIndo\\docs",
+      "baseline_file_count": 18,
+      "current_file_count": 18,
+      "hashed_entries_checked": 18,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "mvtec_experiments",
+      "path": "F:\\SkripsiIndo\\experiments\\visual_patchcore_illumination",
+      "baseline_file_count": 1774,
+      "current_file_count": 1774,
+      "hashed_entries_checked": 1774,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "skripsi_root_meta",
+      "path": "F:\\SkripsiIndo",
+      "baseline_file_count": 3,
+      "current_file_count": 3,
+      "hashed_entries_checked": 3,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "mimii_dl_repo",
+      "path": "F:\\Skripsi\\dcase2021_task2_baseline_ae",
+      "baseline_file_count": 525,
+      "current_file_count": 525,
+      "hashed_entries_checked": 525,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "ai_research_classical",
+      "path": "C:\\Users\\GabrielBatavia\\Documents\\AI_Research",
+      "baseline_file_count": 673,
+      "current_file_count": 673,
+      "hashed_entries_checked": 673,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "dataset_mimii_due",
+      "path": "F:\\Datasets\\MIMII_DUE",
+      "baseline_file_count": 21283,
+      "current_file_count": 21283,
+      "hashed_entries_checked": 25,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    },
+    {
+      "root": "dataset_mvtec_ad2",
+      "path": "F:\\Datasets\\mvtec_ad2",
+      "baseline_file_count": 646,
+      "current_file_count": 646,
+      "hashed_entries_checked": 25,
+      "missing_count": 0,
+      "added_count": 0,
+      "changed_count": 0,
+      "intact": true
+    }
+  ],
+  "discrepancies": []
+}

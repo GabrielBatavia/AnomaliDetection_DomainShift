@@ -1,0 +1,22 @@
+# Lab runtime, database, cache, and build outputs
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+workspace/database/*.db*
+workspace/attachments/*
+!workspace/attachments/.gitkeep
+runtime/events/*
+runtime/outbox/*
+runtime/logs/*
+runtime/telemetry/*
+runtime/cache/*
+snapshots/*
+exports/*
+backups/*
+config/tokens.json
+config/*.secret.*
+runtime/
+frontend/*.tsbuildinfo
