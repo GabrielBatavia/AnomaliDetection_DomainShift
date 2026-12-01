@@ -263,6 +263,66 @@ export function ResearchPages() {
   const [archived, setArchived] = useState(false);
   const list = useResource("/pages?archived=" + archived);
   const [message, setMessage] = useState("");
+  const [dropTarget, setDropTarget] = useState("");
+  const pages = list.data?.pages ?? [];
+  const tree: any[] = [];
+  const visited = new Set<string>();
+  function branch(parent, depth) {
+    pages
+      .filter((p) => (p.parent_id ?? null) === parent)
+      .sort(
+        (a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title),
+      )
+      .forEach((p) => {
+        if (visited.has(p.id)) return;
+        visited.add(p.id);
+        tree.push({ ...p, depth });
+        branch(p.id, depth + 1);
+      });
+  }
+  branch(null, 0);
+  // An archived or filtered parent must not hide a visible descendant.
+  pages
+    .filter((p) => !visited.has(p.id))
+    .forEach((p) => {
+      visited.add(p.id);
+      tree.push({ ...p, depth: 0 });
+      branch(p.id, 1);
+    });
+  async function moveBefore(sourceId, targetId) {
+    if (sourceId === targetId) return;
+    const source = pages.find((p) => p.id === sourceId),
+      target = pages.find((p) => p.id === targetId);
+    if (!source || !target) return;
+    const siblings = pages
+      .filter((p) => p.parent_id === target.parent_id && p.id !== sourceId)
+      .sort(
+        (a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title),
+      );
+    siblings.splice(
+      siblings.findIndex((p) => p.id === targetId),
+      0,
+      { ...source, parent_id: target.parent_id },
+    );
+    try {
+      await api("/pages/reorder", "POST", {
+        items: siblings.map((p, sort_order) => ({
+          id: p.id,
+          parent_id: p.parent_id,
+          sort_order,
+          expected_revision: p.current_revision,
+        })),
+      });
+      list.reload();
+      setMessage(
+        "Page order saved. Reparenting is available in the page's Parent field.",
+      );
+    } catch (e) {
+      setMessage(e.message);
+      list.reload();
+    }
+    setDropTarget("");
+  }
   async function create() {
     const title = window.prompt("Page title");
     if (!title) return;
@@ -293,8 +353,38 @@ export function ResearchPages() {
       </div>
       <div className="page-workspace">
         <nav aria-label="Research page tree" className="page-tree">
-          {list.data?.pages.map((p, i) => (
-            <div key={p.id} style={{ paddingLeft: p.parent_id ? 18 : 0 }}>
+          <small>
+            Drag a page before another. Use Move up or the Parent field with a
+            keyboard.
+          </small>
+          {tree.map((p) => (
+            <div
+              key={p.id}
+              data-page-id={p.id}
+              className={dropTarget === p.id ? "page-drop-target" : ""}
+              style={{ paddingLeft: Math.min(p.depth, 8) * 16 }}
+              draggable={!archived}
+              onDragStart={(e) => {
+                e.dataTransfer.setData("application/x-lab-page-id", p.id);
+                e.dataTransfer.effectAllowed = "move";
+              }}
+              onDragOver={(e) => {
+                if (
+                  e.dataTransfer.types.includes("application/x-lab-page-id")
+                ) {
+                  e.preventDefault();
+                  setDropTarget(p.id);
+                }
+              }}
+              onDragLeave={() => setDropTarget("")}
+              onDrop={(e) => {
+                e.preventDefault();
+                void moveBefore(
+                  e.dataTransfer.getData("application/x-lab-page-id"),
+                  p.id,
+                );
+              }}
+            >
               <Link
                 className={id === p.id ? "selected" : ""}
                 to={"/pages/" + p.id}
@@ -304,23 +394,26 @@ export function ResearchPages() {
               {!archived && (
                 <button
                   aria-label={"Move " + p.title + " up"}
-                  disabled={!i}
+                  disabled={
+                    !pages
+                      .filter((v) => v.parent_id === p.parent_id)
+                      .sort(
+                        (a, b) =>
+                          a.sort_order - b.sort_order ||
+                          a.title.localeCompare(b.title),
+                      )
+                      .findIndex((v) => v.id === p.id)
+                  }
                   onClick={async () => {
-                    const items = [...list.data.pages];
-                    [items[i - 1], items[i]] = [items[i], items[i - 1]];
-                    try {
-                      await api("/pages/reorder", "POST", {
-                        items: items.map((v, sort_order) => ({
-                          id: v.id,
-                          expected_revision: v.current_revision,
-                          parent_id: v.parent_id,
-                          sort_order,
-                        })),
-                      });
-                      list.reload();
-                    } catch (e) {
-                      setMessage(e.message);
-                    }
+                    const siblings = pages
+                      .filter((v) => v.parent_id === p.parent_id)
+                      .sort(
+                        (a, b) =>
+                          a.sort_order - b.sort_order ||
+                          a.title.localeCompare(b.title),
+                      );
+                    const i = siblings.findIndex((v) => v.id === p.id);
+                    if (i > 0) await moveBefore(p.id, siblings[i - 1].id);
                   }}
                 >
                   Move up

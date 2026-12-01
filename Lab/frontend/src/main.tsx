@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
@@ -133,7 +133,7 @@ function App() {
   return (
     <EvidenceContext.Provider value={evidence.data}>
       <div className={"app " + (collapsed ? "collapsed" : "")}>
-        <aside className="sidebar">
+        <aside className="sidebar" inert={search}>
           <div className="brand">
             <Link to="/">
               Lab<span>Personal Research Workspace</span>
@@ -175,7 +175,10 @@ function App() {
             Monitoring mode
           </div>
         </aside>
-        <div className="main-column">
+        <div
+          className="main-column"
+          inert={search || (!collapsed && innerWidth < 800)}
+        >
           <header>
             <div className="breadcrumbs">
               <button
@@ -260,6 +263,8 @@ function App() {
   );
 }
 function SearchDialog({ close }) {
+  const previousFocus = useRef(document.activeElement as HTMLElement);
+  useEffect(() => () => previousFocus.current?.focus(), []);
   const [q, setQ] = useState(""),
     [rows, setRows] = useState<any[]>([]),
     [error, setError] = useState("");

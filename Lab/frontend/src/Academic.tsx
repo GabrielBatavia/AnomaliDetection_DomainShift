@@ -97,6 +97,9 @@ function Deck({ id }) {
   );
 }
 function DeckEditor({ initial, reload, params, setParams }) {
+  const navigate = useNavigate();
+  const [newBlock, setNewBlock] = useState("text");
+  const sampleImages = useResource("/dataset/images?page_size=1");
   const [deck, setDeck] = useState(() => {
       if (initial.snapshot_id && initial.visualization_state)
         for (const [key, value] of Object.entries(initial.visualization_state))
@@ -212,6 +215,29 @@ function DeckEditor({ initial, reload, params, setParams }) {
             Save presentation
           </button>
         )}
+        {!frozen && !present && (
+          <button
+            onClick={async () => {
+              if (dirty) {
+                setStatus(
+                  "Save the current presentation before duplicating it.",
+                );
+                return;
+              }
+              try {
+                const copy = await api(
+                  `/presentations/${deck.id}/duplicate`,
+                  "POST",
+                );
+                navigate("/presentations/" + copy.id);
+              } catch (e) {
+                setStatus(e.message);
+              }
+            }}
+          >
+            Duplicate presentation
+          </button>
+        )}
         <span role="status">{status}</span>
         {frozen && <strong>Frozen snapshot · {initial.frozen_at}</strong>}
       </div>
@@ -281,6 +307,23 @@ function DeckEditor({ initial, reload, params, setParams }) {
                   const r = await api(
                     `/presentations/${deck.id}/pdf${frozen ? "?snapshot_id=" + initial.snapshot_id : ""}`,
                     "POST",
+                    frozen
+                      ? undefined
+                      : {
+                          title: deck.title + " PDF evidence",
+                          visualization_state: Object.fromEntries(
+                            Object.keys(sessionStorage)
+                              .filter((key) =>
+                                key.includes("lab-pres-" + deck.id),
+                              )
+                              .map((key) => [
+                                key,
+                                JSON.parse(
+                                  sessionStorage.getItem(key) ?? "null",
+                                ),
+                              ]),
+                          ),
+                        },
                   );
                   setStatus("PDF exported");
                   window.open(r.url, "_blank", "noopener");
@@ -350,6 +393,13 @@ function DeckEditor({ initial, reload, params, setParams }) {
                 aria-pressed={index === i}
                 onClick={() => go(i)}
               >
+                <span className="slide-thumbnail" aria-hidden="true">
+                  <strong>{s.title}</strong>
+                  <span>
+                    {s.blocks?.find((b) => b.type === "text")?.content ??
+                      s.subtitle}
+                  </span>
+                </span>
                 {i + 1}. {s.title}
               </button>
             ))}
@@ -386,7 +436,14 @@ function DeckEditor({ initial, reload, params, setParams }) {
             </small>
             <h1>{slide?.title}</h1>
             <p className="slide-subtitle">{slide?.subtitle}</p>
-            <div className="slide-content">
+            <div
+              className="slide-content"
+              onClickCapture={(e) => {
+                const link = (e.target as HTMLElement).closest("a");
+                if (link?.getAttribute("href")?.startsWith("/"))
+                  evidenceLink(link.getAttribute("href"));
+              }}
+            >
               {slide?.blocks.map((b, i) => (
                 <div className="slide-block" data-type={b.type} key={i}>
                   <ScientificBlock
@@ -433,6 +490,12 @@ function DeckEditor({ initial, reload, params, setParams }) {
                 <Link onClick={() => evidenceLink("/dataset")} to="/dataset">
                   Drill into dataset
                 </Link>
+                <Link
+                  onClick={() => evidenceLink("/methodology")}
+                  to="/methodology"
+                >
+                  Drill into methodology
+                </Link>
               </>
             )}
           </div>
@@ -454,7 +517,47 @@ function DeckEditor({ initial, reload, params, setParams }) {
                 >
                   Move slide down
                 </button>
+                <button
+                  disabled={deck.slides.length <= 1}
+                  onClick={() => {
+                    const slides = deck.slides.filter((_, i) => i !== index);
+                    setDeck({ ...deck, slides });
+                    setIndex(Math.min(index, slides.length - 1));
+                    setDirty(true);
+                  }}
+                >
+                  Delete selected slide
+                </button>
               </div>
+              <label>
+                Slide layout
+                <select
+                  aria-label="Slide layout"
+                  value={slide.layout}
+                  onChange={(e) => update({ layout: e.target.value })}
+                >
+                  {[
+                    ...new Set([
+                      slide.layout,
+                      "title_slide",
+                      "section_introduction",
+                      "text_figure",
+                      "two_column",
+                      "scientific_chart",
+                      "dataset_gallery",
+                      "metric_comparison",
+                      "methodology_pipeline",
+                      "scientific_findings",
+                      "limitations_discussion",
+                      "meeting_conclusions",
+                    ]),
+                  ].map((layout) => (
+                    <option key={layout} value={layout}>
+                      {layout.replaceAll("_", " ")}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label>
                 Slide title
                 <input
@@ -479,6 +582,40 @@ function DeckEditor({ initial, reload, params, setParams }) {
               {slide.blocks.map((b, i) => (
                 <div className="block-edit" key={i}>
                   <strong>{b.type.replaceAll("_", " ")}</strong>
+                  <div className="toolbar">
+                    <button
+                      aria-label={"Move block " + (i + 1) + " up"}
+                      disabled={!i}
+                      onClick={() => {
+                        const blocks = [...slide.blocks];
+                        [blocks[i - 1], blocks[i]] = [blocks[i], blocks[i - 1]];
+                        update({ blocks });
+                      }}
+                    >
+                      Move block up
+                    </button>
+                    <button
+                      aria-label={"Move block " + (i + 1) + " down"}
+                      disabled={i === slide.blocks.length - 1}
+                      onClick={() => {
+                        const blocks = [...slide.blocks];
+                        [blocks[i + 1], blocks[i]] = [blocks[i], blocks[i + 1]];
+                        update({ blocks });
+                      }}
+                    >
+                      Move block down
+                    </button>
+                    <button
+                      aria-label={"Remove block " + (i + 1)}
+                      onClick={() =>
+                        update({
+                          blocks: slide.blocks.filter((_, j) => i !== j),
+                        })
+                      }
+                    >
+                      Remove block
+                    </button>
+                  </div>
                   {b.type === "text" ? (
                     <label>
                       Slide text
@@ -515,6 +652,93 @@ function DeckEditor({ initial, reload, params, setParams }) {
                 </div>
               ))}
               <div className="toolbar">
+                <label>
+                  Scientific slide block
+                  <select
+                    aria-label="Scientific slide block"
+                    value={newBlock}
+                    onChange={(e) => setNewBlock(e.target.value)}
+                  >
+                    {[
+                      "text",
+                      "metric_card",
+                      "interactive_exp003_chart",
+                      "confusion_matrix",
+                      "image_comparison_block",
+                      "dataset_sample_grid",
+                      "anomaly_heatmap",
+                      "equation",
+                      "literature_reference",
+                      "finding_card",
+                      "claim_badge",
+                      "research_timeline",
+                      "session_summary",
+                    ].map((type) => (
+                      <option key={type} value={type}>
+                        {type.replaceAll("_", " ")}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  onClick={() => {
+                    const defaults = {
+                      text: { content: "" },
+                      metric_card: {
+                        experimentId: "EXP001",
+                        metricKey: "auroc",
+                        label: "Baseline AUROC",
+                      },
+                      interactive_exp003_chart: { defaultFamily: "brightness" },
+                      confusion_matrix: {
+                        experimentId: "EXP003",
+                        conditionId: "reference_1.00",
+                      },
+                      image_comparison_block: {
+                        imageId: sampleImages.data?.items[0]?.image_id ?? "",
+                        comparisonImageId: "",
+                      },
+                      dataset_sample_grid: {
+                        split: "test",
+                        outcome: "",
+                        limit: "6",
+                      },
+                      anomaly_heatmap: {
+                        imageId: sampleImages.data?.items[0]?.image_id ?? "",
+                        conditionId: "reference_1.00",
+                      },
+                      equation: {
+                        latex:
+                          "s(x)=\\max_j\\min_{m\\in M}\\lVert z_j(x)-m\\rVert_2",
+                      },
+                      literature_reference: {
+                        literatureId:
+                          deck.evidence?.literature_entries?.[0]?.id ?? "",
+                      },
+                      finding_card: {
+                        findingId:
+                          deck.evidence?.review_findings?.[0]?.finding_id ?? "",
+                      },
+                      claim_badge: {
+                        claimId:
+                          deck.evidence?.review_claims?.[0]?.claim_id ?? "",
+                      },
+                      research_timeline: {},
+                      session_summary: {
+                        sessionId:
+                          deck.evidence?.agent_sessions?.[0]?.session_id ?? "",
+                      },
+                    };
+                    update({
+                      blocks: [
+                        ...slide.blocks,
+                        { type: newBlock, ...defaults[newBlock] },
+                      ],
+                    });
+                  }}
+                >
+                  Add selected block
+                </button>
                 <button
                   onClick={() =>
                     update({
@@ -665,6 +889,7 @@ function MeetingEditor({ item, reload }) {
       <label>
         Status
         <select
+          aria-label="Meeting status"
           value={values.status}
           onChange={(e) => setValues({ ...values, status: e.target.value })}
         >

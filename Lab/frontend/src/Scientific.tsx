@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Plot from "./Plot";
+import katex from "katex";
 import {
   DataTable,
   pct,
@@ -174,9 +175,63 @@ export function ScientificBlock({
       artifactReference: "artifact",
       liveProgress: "progress",
       systemTelemetry: "telemetry",
+      anomaly_heatmap: "heatmap",
+      literature_reference: "literature",
     }[type];
   if (type === "text") return <p className="slide-text">{block.content}</p>;
+  if (type === "equation")
+    return (
+      <div
+        className="equation"
+        dangerouslySetInnerHTML={{
+          __html: katex.renderToString(props.latex ?? "", {
+            trust: false,
+            throwOnError: false,
+            displayMode: true,
+          }),
+        }}
+      />
+    );
   if (!evidence) return <p>Loading connected evidence…</p>;
+  if (type === "research_timeline")
+    return (
+      <ol className="slide-timeline">
+        {evidence.research_journeys?.map((r) => (
+          <li key={r.id}>
+            <strong>
+              {r.phase_code} · {r.title}
+            </strong>
+            <small>{r.period_label} · reconstructed from sources</small>
+          </li>
+        ))}
+      </ol>
+    );
+  if (type === "session_summary") {
+    const r = evidence.agent_sessions?.find(
+      (s) => s.session_id === props.sessionId,
+    );
+    return r ? (
+      <div className="evidence-block">
+        <strong>
+          {r.title} · {r.status}
+        </strong>
+        <p>{r.current_stage || "No stage reported"}</p>
+        <small>
+          {r.is_reconstructed
+            ? "Reconstructed"
+            : r.is_integration_test
+              ? "Software integration test"
+              : "Captured Bridge session"}
+          ; reported status does not establish scientific verification.
+        </small>
+        <Link to={"/sessions?session=" + r.session_id}>
+          Inspect session evidence
+        </Link>
+      </div>
+    ) : (
+      <Notice>Referenced session is unavailable.</Notice>
+    );
+  }
   const exp = evidence.experiments?.find(
     (e) => e.experiment_id === (props.experimentId ?? "EXP001"),
   );
@@ -265,22 +320,56 @@ export function ScientificBlock({
       </div>
     );
   }
-  if (kind === "heatmap") return <StoredMapBlock props={props} />;
+  if (kind === "heatmap") {
+    const key = `${props.imageId ?? props.referenceId}|${props.conditionId ?? "reference_1.00"}`;
+    if (evidence.snapshot_panels) {
+      const panel = evidence.snapshot_panels[key];
+      return panel?.url ? (
+        <figure>
+          <img
+            src={panel.url}
+            alt={"Frozen diagnostic panel " + key}
+            style={{ maxWidth: "100%", maxHeight: compact ? 140 : 260 }}
+          />
+          <figcaption>
+            Saved uncalibrated feature-distance response; no validated pixel
+            localization. Source: {compact ? key : panel.source}
+          </figcaption>
+        </figure>
+      ) : (
+        <Notice>
+          {panel?.reason ?? "No panel is included in this snapshot."}
+        </Notice>
+      );
+    }
+    return (
+      <StoredMapBlock
+        props={{ ...props, referenceId: props.imageId ?? props.referenceId }}
+        compact={compact}
+      />
+    );
+  }
   if (kind === "image") {
     const id = props.referenceId ?? props.imageId;
     return (
       <div className="image-block">
-        <img
-          src={
-            evidence.snapshot_images?.[id]?.url ??
-            `/api/dataset/images/${id}/file`
-          }
-          alt={`Research image ${id}`}
-          width="256"
-          height="256"
-          loading="lazy"
-        />
-        <p>{id}</p>
+        <div className="mini-gallery">
+          {[id, props.comparisonImageId].filter(Boolean).map((imageId) => (
+            <figure key={imageId}>
+              <img
+                src={
+                  evidence.snapshot_images?.[imageId]?.url ??
+                  `/api/dataset/images/${imageId}/file`
+                }
+                alt={`Research image ${imageId}`}
+                width="256"
+                height="256"
+                loading="lazy"
+              />
+              <figcaption>{imageId}</figcaption>
+            </figure>
+          ))}
+        </div>
         <Link
           to={`/inspector?image=${id}&condition=${props.conditionId ?? "reference_1.00"}`}
         >
@@ -292,7 +381,11 @@ export function ScientificBlock({
   if (kind === "gallery" && evidence.snapshot_gallery)
     return (
       <div className="mini-gallery">
-        {evidence.snapshot_gallery.map((id) => (
+        {(
+          evidence.snapshot_galleries?.[
+            `${props.split ?? ""}|${props.outcome ?? ""}|${Math.min(Math.max(Number(props.limit) || 6, 1), 12)}`
+          ] ?? evidence.snapshot_gallery
+        ).map((id) => (
           <img
             key={id}
             src={evidence.snapshot_images[id].url}
@@ -323,7 +416,7 @@ export function ScientificBlock({
   }
   if (kind === "literature") {
     const r = evidence.literature_entries?.find(
-      (r) => r.id === props.referenceId,
+      (r) => r.id === (props.referenceId ?? props.literatureId),
     );
     return (
       <div className="evidence-block">
@@ -344,7 +437,7 @@ export function ScientificBlock({
     </Notice>
   );
 }
-function StoredMapBlock({ props }) {
+function StoredMapBlock({ props, compact = false }) {
   const { data, error } = useResource(
     `/inspector/images/${encodeURIComponent(props.referenceId ?? "")}?condition_id=${encodeURIComponent(props.conditionId ?? "reference_1.00")}`,
   );
@@ -362,9 +455,23 @@ function StoredMapBlock({ props }) {
         alt={"Stored diagnostic panel for " + props.referenceId}
         width="800"
         height="400"
-        style={{ maxWidth: "100%", height: "auto" }}
+        style={{
+          maxWidth: "100%",
+          height: "auto",
+          maxHeight: compact ? 140 : undefined,
+          objectFit: "contain",
+        }}
       />
-      <small>{data.stored_map.localization_disclaimer}</small>
+      <small>
+        {compact
+          ? `${props.referenceId} · ${props.conditionId}. Saved uncalibrated distance response; no validated pixel localization.`
+          : data.stored_map.localization_disclaimer}
+      </small>
+      <Link
+        to={`/inspector?image=${props.referenceId}&condition=${props.conditionId}`}
+      >
+        Inspect stored map evidence
+      </Link>
     </div>
   );
 }

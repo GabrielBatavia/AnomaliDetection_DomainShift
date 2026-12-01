@@ -14,6 +14,7 @@ import {
   num,
 } from "./common";
 import Plot from "./Plot";
+import { ExperimentProposals } from "./Proposals";
 
 export function Overview() {
   const { data: d, error } = useResource("/overview");
@@ -255,6 +256,22 @@ export function Dataset() {
             onChange={(e) => change("max_brightness", e.target.value)}
           />
         </label>
+        {[
+          ["min_contrast", "Minimum contrast (intensity SD)"],
+          ["max_contrast", "Maximum contrast (intensity SD)"],
+        ].map(([key, title]) => (
+          <label key={key}>
+            {title}
+            <input
+              type="number"
+              min="0"
+              max="128"
+              step="any"
+              value={params.get(key) ?? ""}
+              onChange={(e) => change(key, e.target.value)}
+            />
+          </label>
+        ))}
       </div>
       {compared.length > 0 && (
         <div className="comparison">
@@ -689,6 +706,7 @@ function ConditionDetail({ id }: { id: string }) {
             />{" "}
             Show changed predictions only
           </label>
+          <ConditionDistributions data={data} />
           <PredictionTable rows={data.predictions} />
         </>
       )}
@@ -812,47 +830,6 @@ export function Inspector() {
                 "prediction_flipped",
               ]}
             />
-            <div className="columns">
-              <Plot
-                data={[
-                  {
-                    x: data.normal_shifted_scores,
-                    type: "histogram",
-                    name: "Normal",
-                    opacity: 0.6,
-                  },
-                  {
-                    x: data.defective_shifted_scores,
-                    type: "histogram",
-                    name: "Defective",
-                    opacity: 0.6,
-                  },
-                ]}
-                layout={{
-                  title: "Measured shifted anomaly scores",
-                  barmode: "overlay",
-                  xaxis: { title: { text: "Feature-distance image score" } },
-                  yaxis: { title: { text: "Images" } },
-                }}
-              />
-              <Plot
-                data={[
-                  {
-                    x: data.predictions.map((p) => p.original_score),
-                    y: data.predictions.map((p) => p.shifted_score),
-                    type: "scatter",
-                    mode: "markers",
-                    text: data.predictions.map((p) => p.image_id),
-                    marker: { size: 4, opacity: 0.5 },
-                  },
-                ]}
-                layout={{
-                  title: "Paired original and shifted scores",
-                  xaxis: { title: { text: "Original image score" } },
-                  yaxis: { title: { text: "Shifted image score" } },
-                }}
-              />
-            </div>
             {data.stored_map.available ? (
               <>
                 <Notice>{data.stored_map.localization_disclaimer}</Notice>
@@ -1167,6 +1144,7 @@ export function Knowledge({ kind }: { kind: string }) {
   return (
     <>
       <h1>{kind[0].toUpperCase() + kind.slice(1)}</h1>
+      {kind === "experiments" && <ExperimentProposals />}
       <div className="toolbar">
         <label>
           Search {kind}
@@ -1319,5 +1297,51 @@ function Equation({ value }: { value: string }) {
   }
   return (
     <div className="equation" dangerouslySetInnerHTML={{ __html: rendered }} />
+  );
+}
+
+function ConditionDistributions({ data }) {
+  return (
+    <div className="columns">
+      <Plot
+        data={[
+          {
+            x: data.normal_shifted_scores,
+            type: "histogram",
+            name: "Normal",
+            opacity: 0.6,
+          },
+          {
+            x: data.defective_shifted_scores,
+            type: "histogram",
+            name: "Defective",
+            opacity: 0.6,
+          },
+        ]}
+        layout={{
+          title: "Measured shifted anomaly scores",
+          barmode: "overlay",
+          xaxis: { title: { text: "Feature-distance image score" } },
+          yaxis: { title: { text: "Images" } },
+        }}
+      />
+      <Plot
+        data={[
+          {
+            x: data.predictions.map((p) => p.original_score),
+            y: data.predictions.map((p) => p.shifted_score),
+            type: "scatter",
+            mode: "markers",
+            text: data.predictions.map((p) => p.image_id),
+            marker: { size: 4, opacity: 0.5 },
+          },
+        ]}
+        layout={{
+          title: "Paired original and shifted scores",
+          xaxis: { title: { text: "Original image score" } },
+          yaxis: { title: { text: "Shifted image score" } },
+        }}
+      />
+    </div>
   );
 }

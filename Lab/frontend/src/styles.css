@@ -611,6 +611,22 @@ summary {
   background: none;
   color: var(--muted);
 }
+.page-tree .page-drop-target {
+  outline: 2px solid #276b92;
+  outline-offset: -2px;
+}
+.proposal-form {
+  max-width: 780px;
+  padding: 18px 0;
+}
+.proposal-form label {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+.proposal-form textarea {
+  min-height: 70px;
+}
 .document-title {
   font-size: 1.6rem;
   font-weight: 600;
@@ -714,6 +730,46 @@ summary {
   font-size: 0.75rem;
   text-align: left;
   justify-content: flex-start;
+}
+.slide-thumbnail {
+  display: grid;
+  aspect-ratio: 16/9;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 8px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  font-size: 9px;
+  text-align: left;
+  color: #37352f;
+}
+.slide-thumbnail span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.slide-canvas .mini-gallery figure {
+  margin: 0;
+}
+.slide-timeline {
+  padding-left: 20px;
+  font-size: 0.85rem;
+}
+.slide-timeline li {
+  margin: 6px 0;
+}
+.slide-canvas[data-layout="two_column"] .slide-content,
+.slide-canvas[data-layout="text_figure"] .slide-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.slide-canvas[data-layout="metric_comparison"] .slide-content { display: flex; flex-wrap: wrap; flex-direction: row; gap: 12px; }
+.slide-canvas[data-layout="metric_comparison"] .slide-block[data-type="text"] { flex-basis: 100%; }
+.slide-canvas[data-layout="title_slide"] .slide-content,
+.slide-canvas[data-layout="section_introduction"] .slide-content {
+  justify-content: center;
 }
 .slide-main {
   min-width: 0;

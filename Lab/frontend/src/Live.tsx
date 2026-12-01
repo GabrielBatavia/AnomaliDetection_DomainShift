@@ -19,6 +19,7 @@ export function Live({ mode = "live" }: { mode?: string }) {
   const [params] = useSearchParams();
   const resource = useResource("/live/telemetry", 2000),
     sessions = useResource("/live/sessions", 3000);
+  const health = useResource("/health", 5000);
   const [id, setId] = useState("");
   useEffect(() => {
     setId(params.get("session") ?? "");
@@ -80,6 +81,7 @@ export function Live({ mode = "live" }: { mode?: string }) {
         <span>Sample: {date(d?.recorded_at)}</span>
         <span>Telemetry: {d?.freshness ?? "Unknown"}</span>
       </div>
+      {health.data?.storage?.event_ingestion_paused && <Notice>Event recording is paused: {health.data.storage.reason} Pending events remain in the durable outbox. Open Settings to review capacity.</Notice>}
       <Notice>
         Level 1 measures hardware and candidate processes. Level 2 captures
         commands explicitly connected through Lab Bridge. Level 3 shows only

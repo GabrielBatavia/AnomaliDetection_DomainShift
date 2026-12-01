@@ -28,12 +28,21 @@ export function Decisions() {
           if (!proposed_statement) return;
           const reason = window.prompt("Evidence-based reason");
           if (!reason) return;
+          const affected = window.prompt(
+            "Affected record IDs, comma separated (include a proposed experiment ID to authorize it)",
+            "",
+          );
+          if (affected === null) return;
           try {
             await api("/decisions", "POST", {
               title,
               proposed_statement,
               reason,
               category: "research_scope",
+              affected_records: affected
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean),
             });
             reload();
           } catch (e) {
@@ -61,6 +70,7 @@ export function Decisions() {
                 "existing_statement",
                 "reason",
                 "supporting_evidence",
+                "affected_records",
                 "proposed_by",
                 "proposed_at",
                 "decided_by",
@@ -207,6 +217,84 @@ export function Settings() {
               in the browser. Read LAB_INTEGRATION.md before connecting a task.
             </Notice>
             <h2>Database backups</h2>
+            <h2>Storage and retention</h2>
+            <Fields
+              record={data.storage ?? {}}
+              keys={Object.keys(data.storage ?? {})}
+            />
+            <h2>Complete state bundles</h2>
+            <p>
+              Packages the database, attachments, snapshots, PDF exports and
+              application source with SHA-256 checksums. Tokens, environments,
+              pending events and protected research sources are excluded. Keep
+              this archive private.
+            </p>
+            <button
+              onClick={async () => {
+                try {
+                  const b = await api("/bundles", "POST");
+                  reload();
+                  setStatus("Verified state bundle created: " + b.filename);
+                } catch (e) {
+                  setStatus(e.message);
+                }
+              }}
+            >
+              Create complete state bundle
+            </button>
+            {data.bundles?.map((b) => (
+              <div key={b.filename} className="artifact-row">
+                {b.filename} · {b.size_bytes} bytes
+                <button
+                  onClick={async () => {
+                    try {
+                      const response = await fetch(
+                        "/api/bundles/" + b.filename,
+                        { headers: { "X-Lab-UI": "1" } },
+                      );
+                      if (!response.ok)
+                        throw new Error("Bundle download failed");
+                      const url = URL.createObjectURL(await response.blob());
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = b.filename;
+                      a.click();
+                      setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    } catch (e) {
+                      setStatus(e.message);
+                    }
+                  }}
+                >
+                  Download private bundle
+                </button>
+                <button
+                  onClick={async () => {
+                    if (
+                      !window.confirm(
+                        "Restore this workspace state? A complete recovery bundle will be created first. Application code, tokens, pending events and extra current files are retained.",
+                      )
+                    )
+                      return;
+                    try {
+                      const result = await api(
+                        "/bundles/" + b.filename + "/restore",
+                        "POST",
+                      );
+                      reload();
+                      setStatus(
+                        "Workspace restored; recovery bundle: " +
+                          result.recovery_bundle,
+                      );
+                    } catch (e) {
+                      setStatus(e.message);
+                    }
+                  }}
+                >
+                  Restore workspace state
+                </button>
+              </div>
+            ))}
+            <h2>Database-only backups</h2>
             <button
               onClick={async () => {
                 try {
