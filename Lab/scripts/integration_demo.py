@@ -16,5 +16,13 @@ with LabSession(agent='codex',title='Lab Bridge integration test (no scientific 
     session.progress(stage='software_integration_check',processed=2,total=2,unit='checks')
     session.record_metric(name='software_checks_passed',value=2,status='diagnostic')
     result={'session_id':session.id,'exit_code':code,'is_integration_test':True}
+captured=session.bridge.request('GET','/api/live/sessions/'+session.id)
+assert captured['session']['status']=='completed'
+process=captured['processes'][0]
+assert process['exit_code']==0 and process['parent_pid'] and process['parent_create_time']
+logs=session.bridge.request('GET','/api/live/logs?session_id='+session.id)['logs']
+assert any(r['stream']=='stdout' and 'connected stdout verified' in r['message'] for r in logs)
+assert any(r['stream']=='stderr' and 'connected stderr verified' in r['message'] for r in logs)
+result.update(parent_pid=process['parent_pid'],parent_create_time=process['parent_create_time'],connected_pid=process['pid'],parent_metadata_verified=True,stdout_stderr_verified=True)
 (ROOT/'runtime'/'qa'/'integration-demo.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result))

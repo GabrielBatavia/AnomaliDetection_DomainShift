@@ -148,7 +148,7 @@ def test_snapshot_frozen_after_live_evidence_change_and_pdf(client):
     restored=client.post('/api/presentations/'+deck['id']+'/restore',json={'expected_revision':2,'revision_number':1})
     assert restored.status_code==200 and restored.json()['current_revision']==3
     assert client.get('/api/snapshots/'+snap['id']).json()==frozen
-    exported=client.post('/api/presentations/'+deck['id']+'/pdf',params={'snapshot_id':snap['id']})
+    exported=client.post('/api/presentations/'+deck['id']+'/pdf',params={'snapshot_id':snap['id']},json={})
     assert exported.status_code==200,exported.text
     pdf=client.get(exported.json()['url'])
     from pypdf import PdfReader

@@ -23,7 +23,7 @@ with opener.open(BASE+exported['url'],timeout=60) as response:
 reader=PdfReader(io.BytesIO(raw))
 text='\n'.join(page.extract_text() for page in reader.pages)
 missing=[s['title'] for s in deck['slides'] if s['title'] not in text]
-report={'snapshot_id':snapshot['id'],'slide_count':len(deck['slides']),'pdf_page_count':len(reader.pages),'pdf_bytes':len(raw),'pdf_url':exported['url'],'missing_slide_titles':missing,'frozen_image_copies':len(frozen['evidence']['snapshot_images']),'frozen_experiment_count':len(frozen['evidence']['experiments'])}
+report={'snapshot_id':snapshot['id'],'slide_count':len(deck['slides']),'pdf_page_count':len(reader.pages),'pdf_bytes':len(raw),'pdf_url':exported['url'],'missing_slide_titles':missing,'frozen_image_copies':len(frozen['evidence']['snapshot_images']),'frozen_map_panels':sum('filename' in v for v in frozen['evidence'].get('snapshot_panels',{}).values()),'frozen_experiment_count':len(frozen['evidence']['experiments'])}
 (ROOT/'runtime'/'qa'/'academic-report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print(json.dumps(report,indent=2))
 assert not missing,missing

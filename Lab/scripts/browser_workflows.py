@@ -40,7 +40,7 @@ with sync_playwright() as p:
     page.wait_for_selector('.bn-editor')
     assert 'browser persistence' in page.locator('.bn-editor').inner_text()
     checks.append('Page creation, BlockNote typing, autosave and reload persistence')
-    assert 'Source: EXP001, auroc' in page.locator('.scientific-editor-block').inner_text()
+    expect(page.locator('.scientific-editor-block')).to_contain_text('Source: EXP001, auroc',timeout=20000)
     checks.append('Slash-menu scientific metric resolves a protected experiment reference')
     page.get_by_role('button',name='Revision history',exact=True).click()
     page.wait_for_selector('.revision-list')

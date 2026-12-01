@@ -3,7 +3,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'runtime' / 'qa'
@@ -39,7 +39,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1366,'height':768})
     page.goto(url+'/pages/page_working_thesis_brief')
     page.wait_for_selector('.bn-editor',timeout=30000)
-    assert page.locator('.bn-editor').inner_text().find('EXP001')>=0
+    expect(page.locator('.bn-editor')).to_contain_text('EXP001',timeout=30000)
     page.goto(url+'/presentations/pres_supervisor_casting_review_01')
     page.get_by_role('button',name='Present',exact=True).click()
     page.keyboard.press('ArrowRight')
