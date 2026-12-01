@@ -70,6 +70,8 @@ class ProcessStartedPayload(BaseModel):
     process_name: str = Field(min_length=1, max_length=200)
     working_dir: str = Field(default="", max_length=500)
     sanitized_cmdline: str = Field(default="", max_length=2000)
+    parent_pid: Optional[int] = Field(default=None,ge=1)
+    parent_create_time: Optional[float] = Field(default=None,ge=0,allow_inf_nan=False)
 
 
 class ProcessExitedPayload(BaseModel):

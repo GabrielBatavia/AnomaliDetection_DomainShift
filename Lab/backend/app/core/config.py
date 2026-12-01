@@ -43,6 +43,8 @@ class LabSettings(BaseModel):
     stale_session_seconds: int = 90
     max_upload_bytes: int = 20 * 1024 * 1024  # 20 MiB attachment limit
     max_text_preview_bytes: int = 2 * 1024 * 1024  # 2 MiB read-only source viewer cap
+    event_database_budget_bytes: int = Field(default_factory=lambda: int(os.environ.get("LAB_EVENT_DATABASE_BUDGET_BYTES", 2 * 1024**3)))
+    minimum_free_disk_bytes: int = 256 * 1024**2
 
     @property
     def db_path(self) -> Path:

@@ -152,8 +152,10 @@ class DatabaseManager:
         total = self.db_path.stat().st_size
         for suffix in ("-wal", "-shm"):
             side = Path(str(self.db_path) + suffix)
-            if side.exists():
+            try:
                 total += side.stat().st_size
+            except FileNotFoundError:
+                pass
         return total
 
 

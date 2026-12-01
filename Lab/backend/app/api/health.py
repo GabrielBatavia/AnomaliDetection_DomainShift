@@ -26,6 +26,7 @@ router = APIRouter(prefix="/api", tags=["system"])
 
 @router.get("/health")
 def get_health():
+    from app.services.storage import storage_status
     tel = telemetry_collector.get_latest()
     with db_manager.read() as conn:
         pending_outbox = len(list(settings.outbox_dir.glob("*.event.json"))) if settings.outbox_dir.exists() else 0
@@ -35,6 +36,7 @@ def get_health():
         ).fetchone()[0]
     return {
         "status": "ok",
+        "storage": storage_status(),
         "app_name": settings.app_name,
         "server_pid": os.getpid(),
         "subtitle": settings.app_subtitle,
@@ -105,6 +107,7 @@ def get_overview():
 
 @router.get("/settings")
 def get_settings_info():
+    from app.services.storage import storage_status
     roots = [
         {
             "id": r.id,
@@ -131,6 +134,8 @@ def get_settings_info():
         "telemetry_interval_sec": settings.telemetry_interval_sec,
         "stale_session_seconds": settings.stale_session_seconds,
         "backups": backups,
+        "storage": storage_status(),
+        "bundles": [{"filename": p.name, "size_bytes": p.stat().st_size} for p in sorted(settings.backups_dir.glob("lab_bundle_*.zip"), reverse=True)],
         "license_notice": "Dataset licensed under CC BY-NC-ND 4.0 (kaggle_metadata_evidence.json). Keep all dataset images local and private.",
         "redaction_notice": "Automatic log secret redaction is best-effort via regex and cannot guarantee removal of arbitrary secret formats.",
     }

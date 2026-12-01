@@ -117,6 +117,10 @@ def ingest_raw_event(
         ).fetchone()
         if existing is not None:
             return EventIngestionResult(ev.event_id, "duplicate", "Event already ingested.")
+        from app.services.storage import storage_status
+        storage = storage_status(db)
+        if storage["event_ingestion_paused"]:
+            return EventIngestionResult(ev.event_id, "deferred", storage["reason"])
         if conn.execute("SELECT 1 FROM events WHERE session_id=? AND producer_id=? AND sequence=?", (ev.session_id, ev.producer_id, ev.sequence)).fetchone():
             return EventIngestionResult(ev.event_id, "rejected", "Producer sequence was already used by a different event ID")
 
@@ -584,6 +588,7 @@ def ingest_raw_event(
             progress = json.loads(latest_progress["payload_json"])
             conn.execute("UPDATE agent_sessions SET current_stage=?,progress_processed=?,progress_total=?,progress_unit=? WHERE session_id=?", (progress["stage"], progress["processed"], progress.get("total"), progress["unit"], ev.session_id))
         if ev.event_type == "process.started":
+            conn.execute("UPDATE processes SET parent_pid=?,parent_create_time=? WHERE process_record_id=? AND session_id=?",(p.get('parent_pid'),p.get('parent_create_time'),p['process_record_id'],ev.session_id))
             prior_exit = conn.execute("SELECT payload_json,occurred_at FROM events WHERE session_id=? AND event_type='process.exited' AND json_extract(payload_json,'$.process_record_id')=? ORDER BY occurred_at DESC LIMIT 1", (ev.session_id, p["process_record_id"])).fetchone()
             if prior_exit:
                 exited = json.loads(prior_exit["payload_json"])
@@ -625,7 +630,7 @@ def _sync_outbox_directory(outbox_dir=None, quarantine_dir=None, db=db_manager):
     qd.mkdir(parents=True, exist_ok=True)
     acked_dir.mkdir(parents=True, exist_ok=True)
 
-    counts = {"processed": 0, "accepted": 0, "duplicate": 0, "conflict": 0, "quarantined": 0}
+    counts = {"processed": 0, "accepted": 0, "duplicate": 0, "conflict": 0, "quarantined": 0, "deferred": 0}
     files = sorted(ob.glob("*.event.json"))
     for fp in files:
         counts["processed"] += 1
@@ -633,31 +638,58 @@ def _sync_outbox_directory(outbox_dir=None, quarantine_dir=None, db=db_manager):
             raw = json.loads(fp.read_text(encoding="utf-8"))
         except FileNotFoundError:
             continue
-        except Exception as exc:
+        except PermissionError:
+            counts["busy"] = counts.get("busy", 0) + 1
+            continue
+        except (ValueError, UnicodeError) as exc:
             dest = qd / f"{fp.name}.corrupt"
-            fp.replace(dest)
+            try:
+                fp.replace(dest)
+            except (FileNotFoundError, PermissionError):
+                continue
             (qd / f"{fp.name}.error.txt").write_text(str(exc), encoding="utf-8")
             counts["quarantined"] += 1
             continue
 
         res = ingest_raw_event(raw, db=db, broadcast=True)
+        if res.status == "deferred":
+            counts["deferred"] += 1
+            counts["reason"] = res.detail
+            break
         if res.status in {"accepted", "duplicate", "conflict"}:
             counts[res.status] += 1
             target = ob / "conflicts" if res.status == "conflict" else acked_dir
             target.mkdir(exist_ok=True)
             try:
                 fp.replace(target / fp.name)
-            except FileNotFoundError:
+            except (FileNotFoundError, PermissionError):
                 pass
         else:
-            fp.replace(qd / fp.name)
+            try:
+                fp.replace(qd / fp.name)
+            except (FileNotFoundError, PermissionError):
+                continue
             (qd / f"{fp.name}.error.txt").write_text(res.detail, encoding="utf-8")
             counts["quarantined"] += 1
 
     # Prune acked spool files beyond 2,000 most recent to keep storage bounded
-    acked_files = sorted(acked_dir.glob("*.event.json"), key=lambda p: p.stat().st_mtime)
-    if len(acked_files) > 2000:
-        for old in acked_files[: len(acked_files) - 2000]:
+    if not files:
+        return counts
+    metadata = []
+    for path in acked_dir.glob("*.event.json"):
+        try:
+            metadata.append((path, path.stat()))
+        except (FileNotFoundError, PermissionError):
+            pass
+    metadata.sort(key=lambda item:item[1].st_mtime)
+    acked_files = [p for p,_ in metadata]
+    acked_bytes = sum(s.st_size for _,s in metadata)
+    while acked_files and (len(acked_files) > 2000 or acked_bytes > 64 * 1024**2):
+        old = acked_files.pop(0)
+        try:
+            acked_bytes -= old.stat().st_size
             old.unlink(missing_ok=True)
+        except (FileNotFoundError, PermissionError):
+            pass
 
     return counts

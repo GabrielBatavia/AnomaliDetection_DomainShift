@@ -61,7 +61,7 @@ def get_research_journey_stages() -> List[Dict[str, Any]]:
             "methods_investigated": ["FFT Band-Energy Detector (16 log bands, Hann PSD)", "34-dim Spectral Features + Ledoit-Wolf Mahalanobis", "Controlled M1-M4 Factorial Protocol", "Unit-RMS Normalization Controls"],
             "key_results": [
                 "Per-section Mahalanobis (M1) reached Target AUC 0.6244 vs pooled M4 Target AUC 0.5675 (training granularity confounder accounted for -0.0569 drop)",
-                "Under fair pooled conditions (M4 vs DL), Mahalanobis (0 params, <0.4s CPU) was statistically indistinguishable from MobileNetV2/LeNet/Conv-VAE (p > 0.60), while Dense AE outperformed M4 (+0.0357, Holm p < 0.0001) due to 0.16s frame-level temporal resolution",
+                "In the historical pooled comparison, no significant target-AUC difference was detected between Mahalanobis and MobileNetV2/LeNet/Conv-VAE (raw p > 0.60); this does not establish equivalence. Dense AE outperformed M4 (+0.0357, Holm p < 0.0001). Temporal resolution was a proposed explanation, not an isolated causal result. Mahalanobis fits distribution parameters despite having no neural-network weights.",
                 "Phase G11 amplitude controls revealed a 2-feature (rms_mean, rms_std) detector reached hmean60 0.6230, and unit-RMS normalization reduced Pump 01 target FPR from 1.000 to 0.13-0.21"
             ],
             "problems_encountered": [
@@ -340,12 +340,12 @@ def get_research_journey_stages() -> List[Dict[str, Any]]:
             "id": "stage_12_current_status",
             "sequence_order": 12,
             "phase_code": "Phase E (Current)",
-            "title": "Current Research Status & Pre-Supervisor Readiness",
-            "period_label": "1 December 2026 (Current)",
-            "is_historical_reconstructed": 0,
+            "title": "Research Status at Migration & Pre-Supervisor Readiness",
+            "period_label": "Source synthesis as of 1 December 2026",
+            "is_historical_reconstructed": 1,
             "objective": "Consolidate verified evidence, corrected claims, and open governance decisions in Lab ahead of formal supervisor consultation.",
             "scientific_question": "Should the thesis proceed as a tightly bounded empirical characterization study, or what controls/confirmatory design are required if EXP004 mitigation is pursued?",
-            "work_performed": "Deployed Lab local research workspace to unify Phases A-E history, dataset explorer, verified metrics, reviewer corrections, interactive supervisor presentation, and hybrid agent integration.",
+            "work_performed": "Consolidated source-backed research history, verified metric records and reviewer corrections for a draft supervisor briefing. Software delivery evidence is tracked separately in Lab's implementation and test reports.",
             "methods_investigated": ["Interactive evidence verification", "Human-in-the-loop scientific decision governance"],
             "key_results": [
                 "Preliminary supervisor presentation ready with corrected framing",
@@ -1249,8 +1249,8 @@ def get_initial_supervisor_presentation() -> Dict[str, Any]:
             "title": "Image-Level Failure & Map-Shift Examples",
             "subtitle": "Visualizing TN -> FP Transitions and Uncalibrated Heatmap Shifts",
             "blocks": [
-                {"type": "image_comparison_block", "imageId": "casting_512x512_ok_front_cast_ok_0_5728", "conditionId": "brightness_0.60"},
-                {"type": "image_comparison_block", "imageId": "casting_512x512_ok_front_cast_ok_0_8113", "conditionId": "brightness_1.40"}
+                {"type": "anomaly_heatmap", "imageId": "casting_512x512_ok_front_cast_ok_0_5728", "conditionId": "brightness_0.60"},
+                {"type": "anomaly_heatmap", "imageId": "casting_512x512_ok_front_cast_ok_0_8113", "conditionId": "brightness_1.40"}
             ],
             "speaker_notes": "Point out that on cast_ok_0_5728 (brightness_0.60), raw patch max (2.3994) exceeds tau=2.36771 while smoothed map max (2.2245) stays below tau — demonstrating why heatmaps cannot be read as pixel probabilities."
         },

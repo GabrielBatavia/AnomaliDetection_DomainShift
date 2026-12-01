@@ -39,14 +39,30 @@ def check_revision(row, expected):
 
 
 def validate_blocks(blocks, conn, depth=0):
+    if not isinstance(blocks, list):
+        raise HTTPException(422, "Blocks and children must be lists")
     if depth > 12 or len(blocks) > 2000:
         raise HTTPException(422, "Document exceeds nesting or block limit")
     if len(json.dumps(blocks)) > 2_000_000:
         raise HTTPException(413, "Document exceeds 2 MB")
+    def validate_links(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key in {"url", "href"} and isinstance(item, str) and item:
+                    url = item.strip().lower()
+                    if not (url.startswith(("https://", "http://", "mailto:", "#")) or url.startswith("/") and not url.startswith("//")):
+                        raise HTTPException(422, "Unsafe URL scheme")
+                validate_links(item)
+        elif isinstance(value, list):
+            for item in value:
+                validate_links(item)
+    validate_links(blocks)
     for b in blocks:
         if not isinstance(b, dict) or not isinstance(b.get("type"), str):
             raise HTTPException(422, "Each block needs a type")
         props = b.get("props", {})
+        if not isinstance(props, dict):
+            raise HTTPException(422, "Block properties must be an object")
         if b["type"] == "scientific":
             kind = props.get("kind", "metric")
             refs = {"metric": ("experiments", "experiment_id", "experimentId"), "chart": ("experiments", "experiment_id", "experimentId"), "finding": ("review_findings", "finding_id", "referenceId"), "claim": ("review_claims", "claim_id", "referenceId"), "literature": ("literature_entries", "id", "referenceId"), "image": ("dataset_images", "image_id", "referenceId"), "heatmap": ("dataset_images", "image_id", "referenceId"), "artifact": ("artifacts", "artifact_id", "referenceId")}
@@ -56,14 +72,10 @@ def validate_blocks(blocks, conn, depth=0):
             if kind == "metric":
                 from app.api.research import get_experiment_detail
                 exp = get_experiment_detail(props.get("experimentId", ""))
-                if not isinstance(exp.get("metrics_summary", {}).get(props.get("metricKey")), (int,float)):
+                if type(exp.get("metrics_summary", {}).get(props.get("metricKey"))) not in (int,float):
                     raise HTTPException(422, "Metric reference does not exist")
             if kind in {"image", "heatmap", "confusion"} and props.get("conditionId"):
                 require_row(conn, "exp003_conditions", "condition_id", props["conditionId"])
-        for key in ("url", "href"):
-            url = props.get(key, "")
-            if url and not url.startswith(("/api/", "https://", "http://", "mailto:")):
-                raise HTTPException(422, "Unsafe URL scheme")
         validate_blocks(b.get("children", []), conn, depth + 1)
 
 

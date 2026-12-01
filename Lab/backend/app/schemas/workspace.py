@@ -97,6 +97,10 @@ class SnapshotCreateRequest(BaseModel):
     visualization_state: Dict[str, Any] = Field(default_factory=dict)
 
 
+class PDFExportRequest(SnapshotCreateRequest):
+    title: str = Field(default="PDF export evidence", min_length=1, max_length=300)
+
+
 class MeetingCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str = Field(min_length=1, max_length=300)

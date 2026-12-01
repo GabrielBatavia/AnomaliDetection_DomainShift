@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 import asyncio
 import logging
+import html
 from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
@@ -56,12 +57,23 @@ async def lifespan(app):
         telemetry_collector.shutdown()
 
 
-app = FastAPI(title="Lab", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="Lab", version="0.2.0", lifespan=lifespan, docs_url=None, redoc_url=None)
 app.add_middleware(LoopbackSecurityMiddleware)
 
-from app.api import health, dataset, results, research, inspector, workspace, live, review, academic
-for module in (health, dataset, results, research, inspector, workspace, live, review, academic):
+from app.api import health, dataset, results, research, inspector, workspace, live, review, academic, proposals, bundles
+for module in (health, dataset, results, research, inspector, workspace, live, review, academic, proposals, bundles):
     app.include_router(module.router)
+
+
+@app.get("/docs", include_in_schema=False, response_class=HTMLResponse)
+def local_api_reference():
+    rows = []
+    for path, operations in app.openapi()["paths"].items():
+        for method, operation in operations.items():
+            summary = operation.get("summary", "")
+            params = ", ".join(p["name"] for p in operation.get("parameters", []))
+            rows.append("<tr><td>" + html.escape(method.upper()) + "</td><td><code>" + html.escape(path) + "</code></td><td>" + html.escape(summary) + "</td><td>" + html.escape(params) + "</td></tr>")
+    return "<!doctype html><html lang='en'><meta charset='utf-8'><title>Lab API reference</title><style>body{font:16px Segoe UI;color:#37352f;margin:32px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}code{font-size:14px}a{color:#276b92}</style><h1>Lab local API reference</h1><p>Read-only endpoint inventory. Request/response models are in the <a href='/openapi.json'>OpenAPI schema</a>. Browser writes require the UI cookie/header; agent writes require a scoped token. No browser scientific execution endpoint exists.</p><table><thead><tr><th>Method</th><th>Path</th><th>Operation</th><th>Parameters</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></html>"
 
 
 @app.get("/api/ui-session")

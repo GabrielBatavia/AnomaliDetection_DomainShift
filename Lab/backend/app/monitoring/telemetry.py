@@ -230,7 +230,7 @@ class TelemetryCollector:
         candidates: List[Dict[str, Any]] = []
         current_pid = os.getpid()
 
-        for proc in psutil.process_iter(["pid", "name", "create_time", "cpu_percent", "memory_info"]):
+        for proc in psutil.process_iter(["pid", "name", "create_time"]):
             try:
                 pid = int(proc.info["pid"])
                 if pid == current_pid:
@@ -242,14 +242,14 @@ class TelemetryCollector:
                 ctime = float(proc.info.get("create_time") or 0.0)
                 if (pid, round(ctime, 2)) in registered_keys:
                     # Update runtime metrics for explicitly registered process
-                    mem_info = proc.info.get("memory_info")
+                    mem_info = proc.memory_info()
                     candidates.append(
                         {
                             "pid": pid,
                             "create_time": ctime,
                             "name": pname,
                             "classification": "explicitly_registered",
-                            "cpu_percent": float(proc.info.get("cpu_percent") or 0.0),
+                            "cpu_percent": float(proc.cpu_percent(interval=None)),
                             "ram_bytes": int(mem_info.rss) if mem_info else 0,
                             "working_dir": "",
                             "cmdline_summary": "[Registered Lab Bridge Process]",
@@ -280,7 +280,7 @@ class TelemetryCollector:
                         cmdline_joined = " ".join(proc.cmdline())
                     except (psutil.AccessDenied, psutil.NoSuchProcess):
                         cmdline_joined = "[Command unavailable]"
-                    mem_info = proc.info.get("memory_info")
+                    mem_info = proc.memory_info()
                     candidates.append(
                         {
                             "pid": pid,
@@ -288,7 +288,7 @@ class TelemetryCollector:
                             "name": pname,
                             "classification": "candidate_research",
                             "matched_scope": matched_scope,
-                            "cpu_percent": float(proc.info.get("cpu_percent") or 0.0),
+                            "cpu_percent": float(proc.cpu_percent(interval=None)),
                             "ram_bytes": int(mem_info.rss) if mem_info else 0,
                             "working_dir": sanitize_untrusted_text(cwd),
                             "cmdline_summary": sanitize_untrusted_text(cmdline_joined[:300]),

@@ -12,6 +12,7 @@ from app.api.workspace import decoded, now, require_row, check_revision
 from app.core.config import settings
 from app.database.db import db_manager
 from app.schemas.workspace import PresentationCreateRequest, PresentationUpdateRequest, SnapshotCreateRequest, MeetingCreateRequest, MeetingUpdateRequest, PageRestoreRevisionRequest
+from app.schemas.workspace import PDFExportRequest
 from app.security.auth import resolve_contributor
 from app.security.paths import resolve_relative_in_root
 
@@ -19,7 +20,7 @@ router = APIRouter(prefix="/api", tags=["academic"])
 
 
 def evidence_bundle(conn):
-    tables = ("experiments", "exp003_conditions", "review_findings", "review_claims", "dataset_collections", "methodology_stages", "research_journeys", "literature_entries", "artifacts")
+    tables = ("experiments", "exp003_conditions", "review_findings", "review_claims", "dataset_collections", "methodology_stages", "research_journeys", "literature_entries", "artifacts", "agent_sessions")
     return {table: [decoded(r) for r in conn.execute(f"SELECT * FROM {table}")] for table in tables}
 
 
@@ -36,10 +37,14 @@ def save_slides(conn, presentation_id, slides):
     used_ids=set()
     conn.execute("DELETE FROM slides WHERE presentation_id=?", (presentation_id,))
     for i, slide in enumerate(slides):
+        if not isinstance(slide, dict) or not isinstance(slide.get("blocks", []), list):
+            raise HTTPException(422, "Slides need an object and a block list")
         for block in slide.get("blocks", []):
-            if block.get("type") not in {"text", "metric_card", "finding_card", "claim_badge", "confusion_matrix", "interactive_exp003_chart", "image_comparison_block", "dataset_sample_grid"}:
+            if not isinstance(block, dict):
+                raise HTTPException(422, "Each slide block must be an object")
+            if block.get("type") not in {"text", "metric_card", "finding_card", "claim_badge", "confusion_matrix", "interactive_exp003_chart", "image_comparison_block", "dataset_sample_grid", "equation", "literature_reference", "research_timeline", "session_summary", "anomaly_heatmap"}:
                 raise HTTPException(422, "Unsupported slide block; only snapshot-compatible evidence blocks are accepted")
-            for prop, table, key in (("imageId", "dataset_images", "image_id"), ("findingId", "review_findings", "finding_id"), ("claimId", "review_claims", "claim_id")):
+            for prop, table, key in (("imageId", "dataset_images", "image_id"), ("comparisonImageId", "dataset_images", "image_id"), ("findingId", "review_findings", "finding_id"), ("claimId", "review_claims", "claim_id"), ("literatureId", "literature_entries", "id"), ("sessionId", "agent_sessions", "session_id"), ("conditionId", "exp003_conditions", "condition_id")):
                 if block.get(prop):
                     require_row(conn, table, key, block[prop])
             if block.get("type") == "metric_card":
@@ -73,6 +78,13 @@ def create_presentation(body: PresentationCreateRequest, identity=Depends(resolv
         conn.execute("INSERT INTO presentation_revisions VALUES (?,?,?,?,?,?,?,?)", (str(uuid.uuid4()), pid, 1, body.title, json.dumps(result["slides"]), identity.contributor_id, "Created", now()))
         db_manager.upsert_search_entry(conn, "presentation", pid, body.title, body.subtitle, body.description)
         return result
+
+
+@router.post("/presentations/{pid}/duplicate")
+def duplicate_presentation(pid: str, identity=Depends(resolve_contributor)):
+    with db_manager.read() as conn:
+        original = presentation_data(conn, pid)
+    return create_presentation(PresentationCreateRequest(title=original["title"] + " (copy)", subtitle=original["subtitle"], description=original["description"], slides=original["slides"]), identity)
 
 
 @router.get("/presentations/{pid}")
@@ -137,15 +149,37 @@ def create_snapshot(pid: str, body: SnapshotCreateRequest, identity=Depends(reso
     directory.mkdir(parents=True)
     image_ids = set()
     gallery_ids = []
+    galleries = {}
+    panels = {}
     for slide in payload["slides"]:
         for block in slide["blocks"]:
             props = block.get("props", block)
             if props.get("imageId"):
                 image_ids.add(props["imageId"])
-            if block.get("type") in {"dataset_sample_grid", "dataset_gallery"}:
+            if props.get("comparisonImageId"):
+                image_ids.add(props["comparisonImageId"])
+            if block.get("type") == "anomaly_heatmap":
+                image_id, condition = props.get("imageId"), props.get("conditionId", "reference_1.00")
+                key = f"{image_id}|{condition}"
                 with db_manager.read() as conn:
-                    selected = conn.execute("SELECT image_id FROM dataset_images WHERE split='test' ORDER BY image_id LIMIT 6").fetchall()
+                    panel = conn.execute("SELECT panel_relative_path FROM raw_anomaly_map_refs WHERE image_id=? AND condition_id=?", (image_id, condition)).fetchone()
+                if panel:
+                    source = resolve_relative_in_root("casting_active", panel["panel_relative_path"])
+                    filename = "panel-" + hashlib.sha256(key.encode()).hexdigest()[:24] + source.suffix
+                    shutil.copyfile(source, directory / filename)
+                    panels[key] = {"filename": filename, "sha256": hashlib.sha256((directory / filename).read_bytes()).hexdigest(), "url": f"/api/snapshots/{sid}/images/{filename}", "source": panel["panel_relative_path"]}
+                else:
+                    panels[key] = {"reason": "No stored anomaly map exists for this image and condition; no inference was performed."}
+            if block.get("type") in {"dataset_sample_grid", "dataset_gallery"}:
+                split, outcome = str(props.get('split', '')), str(props.get('outcome', ''))
+                try:
+                    limit = min(max(int(props.get('limit', 6)), 1), 12)
+                except (ValueError, TypeError):
+                    raise HTTPException(422, "Gallery limit must be an integer")
+                with db_manager.read() as conn:
+                    selected = conn.execute("SELECT image_id FROM dataset_images WHERE (?='' OR split=?) AND (?='' OR exp001_outcome=?) ORDER BY image_id LIMIT ?", (split,split,outcome,outcome,limit)).fetchall()
                 gallery_ids = [row["image_id"] for row in selected]
+                galleries[f'{split}|{outcome}|{limit}'] = gallery_ids
                 image_ids.update(gallery_ids)
     images = {}
     with db_manager.read() as conn:
@@ -160,6 +194,8 @@ def create_snapshot(pid: str, body: SnapshotCreateRequest, identity=Depends(reso
             images[image_id] = {"filename": filename, "sha256": digest, "url": f"/api/snapshots/{sid}/images/{filename}"}
     payload["evidence"]["snapshot_images"] = images
     payload["evidence"]["snapshot_gallery"] = gallery_ids
+    payload["evidence"]["snapshot_galleries"] = galleries
+    payload["evidence"]["snapshot_panels"] = panels
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
     (directory / "presentation.json").write_bytes(raw)
     manifest = {"sha256": hashlib.sha256(raw).hexdigest(), "file": "presentation.json", "size_bytes": len(raw), "image_policy": "Copies only images used by the slides; never the complete dataset.", "images": images}
@@ -182,7 +218,8 @@ def snapshot(sid: str):
 @router.get("/snapshots/{sid}/images/{filename}")
 def snapshot_image(sid: str, filename: str):
     data = snapshot(sid)
-    matched = next((r for r in data["evidence"].get("snapshot_images", {}).values() if r["filename"] == filename), None)
+    images = list(data["evidence"].get("snapshot_images", {}).values()) + list(data["evidence"].get("snapshot_panels", {}).values())
+    matched = next((r for r in images if r.get("filename") == filename), None)
     if matched is None:
         raise HTTPException(404, "Image not part of snapshot")
     path = settings.snapshots_dir / data["snapshot_id"] / matched["filename"]
@@ -197,6 +234,16 @@ def export_html(data):
         kind = block.get("type")
         if kind == "text":
             return str(block.get("content", ""))
+        if kind == "equation":
+            return "Equation (LaTeX): " + block.get("latex", "")
+        if kind == "literature_reference":
+            r = next((r for r in evidence.get("literature_entries", []) if r["id"] == block.get("literatureId")), {})
+            return f"{r.get('title', 'Unavailable literature')} · {r.get('authors', '')} · {r.get('year', '')} · {r.get('url', r.get('doi', ''))}"
+        if kind == "research_timeline":
+            return "\n".join(f"{r['phase_code']} · {r['title']} · {r['period_label']}" for r in evidence.get("research_journeys", []))
+        if kind == "session_summary":
+            r = next((r for r in evidence.get("agent_sessions", []) if r['session_id'] == block.get('sessionId')), {})
+            return f"Captured session: {r.get('title', 'Unavailable')} · {r.get('status', '')} · {r.get('current_stage', '')} (reported, not scientific verification)"
         if kind == "metric_card":
             exp = next((e for e in evidence.get("experiments", []) if e["experiment_id"] == block.get("experimentId")), {})
             value=exp.get('metrics_summary', {}).get(block.get('metricKey'), 'Unavailable')
@@ -204,6 +251,9 @@ def export_html(data):
                 value=f"{value*100:.2f}%"
             return f"{block.get('label', block.get('metricKey'))}: {value} (source: {block.get('experimentId')})"
         if kind == "confusion_matrix":
+            if block.get('conditionId'):
+                condition = next((c for c in evidence.get('exp003_conditions',[]) if c['condition_id']==block['conditionId']), {})
+                return 'Confusion matrix '+block['conditionId']+' (actual rows, predicted columns): '+json.dumps({k:condition.get(k) for k in ('tn','fp','fn','tp')})
             exp=next((e for e in evidence.get('experiments',[]) if e['experiment_id']==block.get('experimentId')), {})
             matrix=exp.get('metrics_summary',{}).get('confusion_matrix',{})
             return 'Confusion matrix (actual rows, predicted columns): '+json.dumps(matrix)
@@ -217,8 +267,19 @@ def export_html(data):
             return f"{block['claimId']}: {r.get('suggested_corrected_wording', 'Unavailable')}"
         return "Evidence reference: " + json.dumps(block)
     def render_block(block,slide_id,block_index):
+        if block.get("type") == "anomaly_heatmap":
+            key = f"{block.get('imageId')}|{block.get('conditionId', 'reference_1.00')}"
+            frozen = evidence.get("snapshot_panels", {}).get(key)
+            if frozen and frozen.get('filename'):
+                path = settings.snapshots_dir / data["snapshot_id"] / frozen["filename"]
+                encoded = base64.b64encode(path.read_bytes()).decode()
+                return f'<div style="margin:10px 0;break-inside:avoid"><img width="680" height="165" style="display:block;object-fit:contain" src="data:image/png;base64,{encoded}" alt="Stored diagnostic panel"><p style="font-size:11px;margin:3px 0">{html.escape(key)} · saved uncalibrated feature-distance map; no validated pixel localization</p></div>'
+            return '<p>' + html.escape((frozen or {}).get('reason', 'Freeze a snapshot to export a stored diagnostic panel.')) + '</p>'
         if block.get("type") in {"image_comparison_block", "dataset_sample_grid"}:
-            ids = [block["imageId"]] if block.get("imageId") else evidence.get("snapshot_gallery", [])
+            gallery_key = f"{block.get('split', '')}|{block.get('outcome', '')}|{min(max(int(block.get('limit', 6)), 1),12)}"
+            ids = [block["imageId"]] if block.get("imageId") else evidence.get("snapshot_galleries", {}).get(gallery_key, evidence.get("snapshot_gallery", []))
+            if block.get("comparisonImageId"):
+                ids = ids + [block["comparisonImageId"]]
             rendered = []
             for image_id in ids:
                 frozen = evidence.get("snapshot_images", {}).get(image_id)
@@ -257,9 +318,13 @@ def export_html(data):
 
 
 @router.post("/presentations/{pid}/pdf")
-def pdf(pid: str, snapshot_id: str | None = None, identity=Depends(resolve_contributor)):
+def pdf(pid: str, snapshot_id: str | None = None, body: PDFExportRequest | None = None, identity=Depends(resolve_contributor)):
     from playwright.sync_api import sync_playwright
-    data = snapshot(snapshot_id) if snapshot_id else presentation(pid)
+    if snapshot_id:
+        data = snapshot(snapshot_id)
+    else:
+        frozen = create_snapshot(pid, body or SnapshotCreateRequest(title="PDF export evidence"), identity)
+        data = snapshot(frozen["id"])
     if data["id"] != pid:
         raise HTTPException(422, "Snapshot belongs to another presentation")
     dest = settings.exports_dir / f"presentation-{uuid.uuid4()}.pdf"
