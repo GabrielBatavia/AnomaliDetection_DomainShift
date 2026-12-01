@@ -1,15 +1,15 @@
 # Implementation status
 
-Updated: 2026-12-01. Continuation by Codex. This is an in-progress engineering record, not a completion claim.
+Updated 2 December 2026 (Asia/Taipei). The implementation continuation is delivered and the application is running locally. Verified coverage and explicit external/input limits are in ACCEPTANCE_CHECKLIST.md and KNOWN_LIMITATIONS.md; this is not a blanket claim that every possible interaction has been tested.
 
-The inherited checkout had a migration, schemas, security utilities, scientific routers and telemetry services. It had no app entry point, frontend source, launcher, Bridge, workspace router, or academic router. The handover's partial phase 1/2 description was accurate; file existence alone was not treated as functional evidence.
+The inherited checkout had scientific adapters/importer, migration 001, schemas, security utilities and telemetry. Actual inspection confirmed the partial Phase 1/2 report: entry point, frontend source, Bridge, launcher and major workspace/academic integration were absent. Existing architecture, isolated environment and working scientific adapters were retained.
 
-Verified before implementation:
+Completed integration includes FastAPI/SQLite with migrations 002–005; localhost and scoped authority; secure source previews; Windows setup/launch/readiness/owned stop; all main React routes; scientific views using saved artifacts; editable three-level theory; BlockNote scientific blocks, hierarchy/drag/drop, local drafts, revisions and conflict handling; review responses and human decisions; editable experiment proposals with evidence-linked human lifecycle metadata; durable Bridge SDK/CLI; actual telemetry/connected processes/logs/replay; presentation editor, exact chart return, frozen evidence/images/panels, PDF and structured supervisor records; complete state/source bundles and storage/archival policy.
 
-- Original manifest passes for all eight roots; see INTEGRITY_BEFORE_CODEX.json.
-- Isolated inspection migration succeeds: 1,300 images, 772 candidate pairs, 15 conditions, 13,050 prediction rows, 40 findings, 60 claims; no migration warnings.
-- Existing Lab environment and installed frontend dependencies retained. Research environments untouched.
+Confirmed defects fixed are recorded in CHANGELOG.md and TEST_REPORT.md. The final checks passed: 59 backend tests, four component tests, production build, 20 browser routes without errors, two six-group interactive suites, exact chart return, 36 projector cases, 18-page complete PDF, actual connected/offline recovery, bundle restore/corruption rejection, scoped security tests and zero reported npm vulnerabilities. Quiet backend overhead was measured after optimizing process sampling: median 2.35% of one core, peak 85.08 MiB RSS in the ten-second sample.
 
-Current work: connecting the application, enforcing same-origin UI identity, protecting private Lab files, implementing revision-safe pages, review responses, human decision transitions, monitoring routes, presentations, snapshots and meetings. These components remain unverified until the executable tests and browser checks below are recorded.
+All eight protected roots passed the original full-hash/bounded-sample manifest policy, zero discrepancies. No protected source/environment writes, model training/inference, mitigation, EXP004 or public deployment occurred. Source reads and deterministic display transforms are distinct from scientific computation.
 
-Outstanding scope remains governed by IMPLEMENTATION_PLAN.md and the original master brief. No experiment has been run or authorized by this work.
+Actual Antigravity application invocation remains unobserved because that application integration was unavailable. Missing historical maps/stdout and unknown dates cannot be manufactured. Broader limits are documented, with no ordinary remaining implementation blocker concealed as a finished feature.
+
+Final reports: FINAL_DELIVERY_REPORT.md, TEST_REPORT.md, SECURITY_TEST_REPORT.md and PERFORMANCE_REPORT.md. Raw local evidence is under runtime/qa. Current recovery/maintenance commands and exact follow-up checks are in AGENT_HANDOVER.md.

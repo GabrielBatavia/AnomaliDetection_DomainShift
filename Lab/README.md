@@ -4,7 +4,7 @@ Local scientific research workspace at `F:\SkripsiIndo\Lab`. Open **Launch Lab.b
 
 Lab reads the existing Casting Product, MVTec and acoustic research artifacts. It does not train models, execute inference, start experiments or control research processes. EXP004 remains unauthorized. All application writes stay inside Lab.
 
-Implemented workflows include source-backed research views, paginated dataset images, experimental conditions, stored anomaly maps, independent review, BlockNote pages with revision conflicts, Bridge sessions and connected logs, measured hardware telemetry, presentations, frozen snapshots, static PDF exports and meeting records. Some detailed acceptance requirements remain incomplete; consult [the acceptance checklist](docs/ACCEPTANCE_CHECKLIST.md) before treating this as final delivery.
+Implemented workflows include source-backed research views, paginated dataset images and comparisons, experiment proposals and human lifecycle records, stored anomaly maps, independent review, nested BlockNote pages with revision conflicts, durable Bridge sessions and connected logs, measured hardware telemetry, presentations, frozen snapshots, static PDF exports, meeting records and checksummed state bundles. See [the acceptance checklist](docs/ACCEPTANCE_CHECKLIST.md), [test report](docs/TEST_REPORT.md) and [known limitations](docs/KNOWN_LIMITATIONS.md) for verified coverage and operating boundaries.
 
 - Installation and maintenance: [INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md)
 - Daily use: [USER_GUIDE.md](docs/USER_GUIDE.md)
